@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 五行找房 · Five Elements Match</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans JP", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .app { max-width: 920px; margin: 0 auto; }
+
+        /* ── Language Toggle ── */
+        .lang-toggle {
+            position: absolute; top: 12px; right: 16px;
+            display: flex; gap: 0; border-radius: 20px; overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .lang-btn {
+            padding: 6px 14px; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; border: none;
+            color: rgba(255,255,255,0.6); background: transparent;
+        }
+        .lang-btn.active {
+            background: rgba(255,255,255,0.25); color: #fff;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff; border-radius: 20px; padding: 36px 32px 28px;
+            text-align: center; margin-bottom: 20px; position: relative;
+        }
+        .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+        .hero p { font-size: 15px; opacity: 0.92; line-height: 1.5; }
+        .hero .tagline { font-size: 13px; opacity: 0.75; margin-top: 10px; }
+
+        /* ── Input Panel ── */
+        .input-panel {
+            background: #fff; border-radius: 16px; padding: 28px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .input-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .input-group { flex: 1; min-width: 120px; }
+        .input-group label {
+            display: block; font-size: 13px; color: #666;
+            margin-bottom: 6px; font-weight: 500;
+        }
+        .input-group input, .input-group select {
+            width: 100%; padding: 10px 12px; border: 2px solid #e0e0e0;
+            border-radius: 10px; font-size: 15px; transition: border-color 0.2s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #667eea; outline: none;
+        }
+        .city-input-wrap { flex: 2; min-width: 200px; position: relative; }
+        .city-suggestions {
+            position: absolute; left: 0; right: 0; top: 100%;
+            background: #fff; border: 1px solid #e0e0e0;
+            border-radius: 8px; max-height: 180px; overflow-y: auto;
+            z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: none;
+        }
+        .city-suggestions .sug-item {
+            padding: 8px 12px; cursor: pointer; font-size: 14px;
+            display: flex; justify-content: space-between;
+        }
+        .city-suggestions .sug-item:hover { background: #f0f0ff; }
+        .city-suggestions .sug-item .verified-badge { font-size: 11px; color: #2ecc71; }
+        .btn-match {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff; border: none; border-radius: 12px;
+            padding: 14px 32px; font-size: 17px; font-weight: 600;
+            cursor: pointer; width: 100%;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-match:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
+        .btn-match:active { transform: translateY(0); }
+
+        /* ── Result Sections ── */
+        .result-section { display: none; }
+        .result-section.visible { display: block; }
+
+        /* ── Bazi Card ── */
+        .bazi-card {
+            background: #fff; border-radius: 16px; padding: 24px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .bazi-card h2 { font-size: 18px; color: #333; margin-bottom: 16px; }
+        .bazi-pillars { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+        .pillar {
+            background: linear-gradient(135deg, #f8f9ff, #e8ecff);
+            border-radius: 12px; padding: 12px 8px; text-align: center; min-width: 64px;
+        }
+        .pillar .pillar-label { font-size: 11px; color: #999; margin-bottom: 4px; }
+        .pillar .pillar-gan { font-size: 22px; font-weight: 700; color: #333; }
+        .pillar .pillar-zhi { font-size: 22px; font-weight: 700; color: #667eea; }
+        .pillar .pillar-element { font-size: 11px; margin-top: 4px; }
+
+        /* Element bars */
+        .element-bars { display: flex; gap: 8px; margin-top: 12px; }
+        .element-bar-item { flex: 1; text-align: center; }
+        .element-bar-item .el-name { font-size: 13px; color: #666; margin-bottom: 4px; }
+        .element-bar-item .el-bar-wrap { height: 28px; background: #f0f0f0; border-radius: 6px; }
+        .element-bar-item .el-bar-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+        .element-bar-item .el-count { font-size: 11px; color: #999; margin-top: 2px; }
+
+        /* Favorable/Unfavorable */
+        .element-tags { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+        .el-tag { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+        .el-tag.favorable { background: #e8f5e9; color: #2e7d32; }
+        .el-tag.unfavorable { background: #fce4ec; color: #c62828; }
+
+        /* ── District Rankings ── */
+        .districts-card {
+            background: #fff; border-radius: 16px; padding: 24px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .districts-card h2 { font-size: 18px; color: #333; margin-bottom: 16px; }
+        .verified-notice {
+            border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
+        }
+        .verified-notice.good { background: #d4edda; color: #155724; }
+        .verified-notice.warn { background: #fff3cd; color: #856404; }
+
+        /* District item */
+        .district-item {
+            border: 1px solid #e8e8e8; border-radius: 12px; padding: 18px;
+            margin-bottom: 12px; transition: box-shadow 0.2s;
+        }
+        .district-item:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .district-item.top-match {
+            border-color: #667eea; background: linear-gradient(135deg, #f0f2ff 0%, #fff 100%);
+        }
+        .district-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .district-name { font-size: 17px; font-weight: 600; color: #333; }
+        .district-score-badge { font-size: 20px; font-weight: 700; }
+        .district-verdict { font-size: 14px; color: #888; }
+        .district-desc { font-size: 13px; color: #666; line-height: 1.4; margin-bottom: 10px; }
+
+        /* Living info tags */
+        .living-info { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .living-tag {
+            padding: 5px 10px; border-radius: 16px; font-size: 12px;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .living-tag.transit { background: #e3f2fd; color: #1565c0; }
+        .living-tag.food { background: #fff3e0; color: #e65100; }
+        .living-tag.nightlife { background: #fce4ec; color: #ad1457; }
+        .living-tag.school { background: #e8f5e9; color: #2e7d32; }
+        .living-tag.safety { background: #f3e5f5; color: #6a1b9a; }
+        .living-tag.cost { background: #efebe9; color: #4e342e; }
+        .living-tag.culture { background: #e0f2f1; color: #00695c; }
+        .living-tag.nature { background: #e8f5e9; color: #1b5e20; }
+
+        /* ── Element detail row ── */
+        .element-detail-row { display: flex; gap: 6px; margin-top: 8px; }
+        .el-detail-item {
+            flex: 1; text-align: center; padding: 4px 0;
+            border-radius: 6px; font-size: 11px;
+        }
+        .el-detail-item .el-val { font-weight: 600; font-size: 13px; }
+
+        /* ── Compatibility ring ── */
+        .compat-ring-wrap { display: flex; align-items: center; gap: 8px; }
+        .compat-ring {
+            width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; color: #fff;
+        }
+
+        /* ── Footer ── */
+        .footer { text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 13px; }
+        .footer a { color: rgba(255,255,255,0.7); }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 24px; }
+            .input-row { flex-direction: column; }
+            .bazi-pillars { gap: 8px; }
+            .pillar { min-width: 56px; padding: 10px 6px; }
+            .pillar .pillar-gan, .pillar .pillar-zhi { font-size: 18px; }
+            .element-bars { gap: 4px; }
+        }
+
+        /* ── Loading ── */
+        .spinner { display: none; text-align: center; padding: 20px; }
+        .spinner.visible { display: block; }
+        .spinner-dots { display: inline-flex; gap: 6px; }
+        .spinner-dots span {
+            width: 10px; height: 10px; background: #667eea;
+            border-radius: 50%; animation: bounce 1s infinite;
+        }
+        .spinner-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .spinner-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <!-- Hero -->
+    <div class="hero">
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="langZh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+        <h1 id="heroTitle">🔮 五行找房</h1>
+        <p id="heroSub">你的生辰八字 × 全球城市区域 = 最适合你住的地方</p>
+        <div class="tagline" id="heroTag">精选5城真实区域 × 全球105+城市自动推算 — 地球上任何城市都能算</div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-panel">
+        <div class="input-row">
+            <div class="input-group">
+                <label id="labelYear">出生年份</label>
+                <input type="number" id="year" value="1990" min="1900" max="2100">
+            </div>
+            <div class="input-group">
+                <label id="labelMonth">月份</label>
+                <input type="number" id="month" value="6" min="1" max="12">
+            </div>
+            <div class="input-group">
+                <label id="labelDay">日期</label>
+                <input type="number" id="day" value="15" min="1" max="31">
+            </div>
+            <div class="input-group">
+                <label id="labelHour">时辰</label>
+                <select id="hour">
+                    <option value="0">子时 (23-1)</option>
+                    <option value="1">丑时 (1-3)</option>
+                    <option value="3">寅时 (3-5)</option>
+                    <option value="5">卯时 (5-7)</option>
+                    <option value="7">辰时 (7-9)</option>
+                    <option value="9">巳时 (9-11)</option>
+                    <option value="11">午时 (11-13)</option>
+                    <option value="12" selected>未时 (13-15)</option>
+                    <option value="13">申时 (15-17)</option>
+                    <option value="15">酉时 (17-19)</option>
+                    <option value="17">戌时 (19-21)</option>
+                    <option value="19">亥时 (21-23)</option>
+                    <option value="23">子时 (23-0)</option>
+                </select>
+            </div>
+        </div>
+        <div class="input-row">
+            <div class="city-input-wrap">
+                <label id="labelCity">目标城市（中英文均可）</label>
+                <input type="text" id="cityInput" placeholder="北京 / London / Barcelona..." autocomplete="off">
+                <div class="city-suggestions" id="citySuggestions"></div>
+            </div>
+        </div>
+        <button class="btn-match" id="btnMatch" onclick="doMatch()">🔮 开始匹配</button>
+    </div>
+
+    <!-- Spinner -->
+    <div class="spinner" id="spinner">
+        <div class="spinner-dots"><span></span><span></span><span></span></div>
+        <p id="spinnerText" style="margin-top:10px;color:#667eea;font-size:14px;">正在推算五行匹配...</p>
+    </div>
+
+    <!-- Results -->
+    <div class="result-section" id="results">
+        <div class="bazi-card">
+            <h2 id="baziTitle">你的生辰八字</h2>
+            <div class="bazi-pillars" id="baziPillars"></div>
+            <div id="baziSummary"></div>
+            <div class="element-bars" id="elementBars"></div>
+            <div class="element-tags" id="elementTags"></div>
+        </div>
+        <div id="cityNotice"></div>
+        <div class="districts-card">
+            <h2 id="districtsTitle">区域匹配排名</h2>
+            <div id="districtsList"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p id="footerText">五行找房 v2.0 — 开源算法库 · <a href="https://github.com/yourusername/five-elements-match">GitHub</a></p>
+        <p id="footerNote">匹配分数仅供参考，实际找房还需考虑预算、通勤等现实因素</p>
+    </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// Bilingual strings
+// ═══════════════════════════════════════════════════════════
+const I18N = {
+    zh: {
+        heroTitle: "🔮 五行找房",
+        heroSub: "你的生辰八字 × 全球城市区域 = 最适合你住的地方",
+        heroTag: "精选5城真实区域 × 全球105+城市自动推算 — 地球上任何城市都能算",
+        labelYear: "出生年份", labelMonth: "月份", labelDay: "日期", labelHour: "时辰",
+        labelCity: "目标城市（中英文均可）",
+        btnMatch: "🔮 开始匹配",
+        spinner: "正在推算五行匹配...",
+        baziTitle: "你的生辰八字",
+        pillarYear: "年柱", pillarMonth: "月柱", pillarDay: "日柱", pillarHour: "时柱",
+        dayMasterLabel: "日主", strengthLabel: "日主", strongLabel: "强", weakLabel: "弱",
+        needsHelp: "需要生扶", needsDrain: "需要克泄耗",
+        favLabel: "✅ 喜用神", unfavLabel: "❌ 忌神",
+        missingLabel: "⚠️ 五行缺",
+        dirLabel: "方",
+        verifiedGood: "⭐ 精选城市 — 有真实区域数据和实用生活信息",
+        verifiedWarn: "🌍 自动推算城市 — 区域名称为虚拟生成。精选城市有更精确的真实区域数据",
+        districtsTitle: "区域匹配排名",
+        footerText: '五行找房 v2.0 — 开源算法库 · <a href="https://github.com/yourusername/five-elements-match">GitHub</a>',
+        footerNote: "匹配分数仅供参考，实际找房还需考虑预算、通勤等现实因素",
+        alertNoCity: "请输入目标城市",
+        alertNotFound: "找不到该城市，请尝试其他名称",
+        costLabel: "租金",
+    },
+    en: {
+        heroTitle: "🔮 Five Elements Match",
+        heroSub: "Your birth chart × Global city districts = Where you should live",
+        heroTag: "5 curated cities + 105+ auto-derived — works for any city on Earth",
+        labelYear: "Birth Year", labelMonth: "Month", labelDay: "Day", labelHour: "Hour",
+        labelCity: "Target city (any language)",
+        btnMatch: "🔮 Match Now",
+        spinner: "Calculating Five Elements match...",
+        baziTitle: "Your Birth Chart (八字)",
+        pillarYear: "Year", pillarMonth: "Month", pillarDay: "Day", pillarHour: "Hour",
+        dayMasterLabel: "Day Master", strengthLabel: "Strength", strongLabel: "Strong", weakLabel: "Weak",
+        needsHelp: "needs support", needsDrain: "needs draining",
+        favLabel: "✅ Favorable", unfavLabel: "❌ Unfavorable",
+        missingLabel: "⚠️ Missing element",
+        dirLabel: "direction",
+        verifiedGood: "⭐ Curated city — real districts with practical living info",
+        verifiedWarn: "🌍 Auto-derived city — virtual district names. Curated cities have more precise real data",
+        districtsTitle: "District Match Rankings",
+        footerText: 'Five Elements Match v2.0 · <a href="https://github.com/yourusername/five-elements-match">GitHub</a>',
+        footerNote: "Match scores are for reference. Budget and commute matter too.",
+        alertNoCity: "Please enter a target city",
+        alertNotFound: "City not found, try another name",
+        costLabel: "Rent",
+    }
+};
+
+const ELEMENT_NAMES = {
+    zh: {"木":"木","火":"火","土":"土","金":"金","水":"水"},
+    en: {"木":"Wood","火":"Fire","土":"Earth","金":"Metal","水":"Water"}
+};
+const DIR_NAMES = {
+    zh: {"木":"东","火":"南","土":"中","金":"西","水":"北"},
+    en: {"木":"East","火":"South","土":"Center","金":"West","水":"North"}
+};
+
+let LANG = 'zh';
+function t(key) { return I18N[LANG][key] || I18N['zh'][key]; }
+function elName(e) { return ELEMENT_NAMES[LANG][e]; }
+function dirName(e) { return DIR_NAMES[LANG][e]; }
+
+function setLang(lang) {
+    LANG = lang;
+    document.getElementById('langZh').classList.toggle('active', lang==='zh');
+    document.getElementById('langEn').classList.toggle('active', lang==='en');
+    // Update all static UI
+    document.getElementById('heroTitle').innerHTML = t('heroTitle');
+    document.getElementById('heroSub').textContent = t('heroSub');
+    document.getElementById('heroTag').textContent = t('heroTag');
+    document.getElementById('labelYear').textContent = t('labelYear');
+    document.getElementById('labelMonth').textContent = t('labelMonth');
+    document.getElementById('labelDay').textContent = t('labelDay');
+    document.getElementById('labelHour').textContent = t('labelHour');
+    document.getElementById('labelCity').textContent = t('labelCity');
+    document.getElementById('btnMatch').textContent = t('btnMatch');
+    document.getElementById('spinnerText').textContent = t('spinner');
+    document.getElementById('baziTitle').textContent = t('baziTitle');
+    document.getElementById('districtsTitle').textContent = t('districtsTitle');
+    document.getElementById('footerText').innerHTML = t('footerText');
+    document.getElementById('footerNote').textContent = t('footerNote');
+    // Re-render results if visible
+    if (document.getElementById('results').classList.contains('visible') && window._lastResult) {
+        renderResults(window._lastResult.bazi, window._lastResult.summary, window._lastResult.cityData, window._lastResult.allMatches, window._lastResult.isVerified);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Core Algorithm — Pure JS, zero dependencies
+// ═══════════════════════════════════════════════════════════
+const TIAN_GAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const DI_ZHI = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const GAN_ELEMENT = {"甲":"木","乙":"木","丙":"火","丁":"火","戊":"土","己":"土","庚":"金","辛":"金","壬":"水","癸":"水"};
+const ZHI_ELEMENT = {"寅":"木","卯":"木","巳":"火","午":"火","辰":"土","戌":"土","丑":"土","未":"土","申":"金","酉":"金","亥":"水","子":"水"};
+const ZHI_ANIMAL = {"子":"鼠","丑":"牛","寅":"虎","卯":"兔","辰":"龙","巳":"蛇","午":"马","未":"羊","申":"猴","酉":"鸡","戌":"狗","亥":"猪"};
+const ELEMENT_BIRTH = {"木":"火","火":"土","土":"金","金":"水","水":"木"};
+const ELEMENT_RESTRAIN = {"木":"土","土":"水","水":"火","火":"金","金":"木"};
+const ELEMENT_COLOR = {"木":"#2ECC71","火":"#E74C3C","土":"#F39C12","金":"#B0BEC5","水":"#3498DB"};
+
+function getYearGZ(y){return[TIAN_GAN[(y-4)%10],DI_ZHI[(y-4)%12]];}
+function getMonthGZ(y,m){const yi=TIAN_GAN.indexOf(getYearGZ(y)[0]);const w={0:2,1:4,2:6,3:8,4:0,5:2,6:4,7:6,8:8,9:0};return[TIAN_GAN[(w[yi]+m-1)%10],DI_ZHI[(m+1)%12]];}
+function getDayGZ(y,m,d){const diff=Math.floor((new Date(y,m-1,d)-new Date(1900,0,1))/86400000);return[TIAN_GAN[(diff+6)%10],DI_ZHI[(diff+10)%12]];}
+function getHourGZ(dg,h){const hzi=h===23?0:Math.min(Math.floor(h/2),11);const di=TIAN_GAN.indexOf(dg);const w={0:0,1:2,2:4,3:6,4:8,5:0,6:2,7:4,8:6,9:8};return[TIAN_GAN[(w[di]+hzi)%10],DI_ZHI[hzi]];}
+
+function calcBazi(y,m,d,h){
+    const[yg,yz]=getYearGZ(y),[mg,mz]=getMonthGZ(y,m),[dg,dz]=getDayGZ(y,m,d),[hg,hz]=getHourGZ(dg,h);
+    return{year:{gan:yg,zhi:yz},month:{gan:mg,zhi:mz},day:{gan:dg,zhi:dz},hour:{gan:hg,zhi:hz},dayMaster:dg,dayMasterElement:GAN_ELEMENT[dg]};
+}
+
+function getElementSummary(b){
+    const c={"木":0,"火":0,"土":0,"金":0,"水":0};
+    for(const p of["year","month","day","hour"]){c[GAN_ELEMENT[b[p].gan]]++;c[ZHI_ELEMENT[b[p].zhi]]++;}
+    const dm=b.dayMasterElement;let birthEl=null;
+    for(const[k,v]of Object.entries(ELEMENT_BIRTH)){if(v===dm)birthEl=k;}
+    const same=c[dm]+c[birthEl];
+    let strength,favorable,unfavorable;
+    if(same>=3){strength="强";favorable=[ELEMENT_RESTRAIN[dm],ELEMENT_BIRTH[dm]];unfavorable=[dm,birthEl];}
+    else{strength="弱";favorable=[dm,birthEl];unfavorable=[ELEMENT_RESTRAIN[dm],ELEMENT_BIRTH[dm]];}
+    const minE=Object.entries(c).sort((a,b)=>a[1]-b[1])[0][0];
+    const maxE=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];
+    return{counts,c,dayMaster:b.dayMaster,dayMasterElement:dm,dayMasterStrength:strength,
+        favorable:favorable.filter(Boolean),unfavorable:unfavorable.filter(Boolean),
+        mostLacking:c[minE]===0?minE:null,mostExcess:c[maxE]>=3?maxE:null};
+}
+
+function matchDistrict(summary,dEl){
+    const c=summary.counts,fav=new Set(summary.favorable),unfav=new Set(summary.unfavorable);
+    let fw=0,uw=0;for(const e of fav)fw+=dEl[e]||0;for(const e of unfav)uw+=dEl[e]||0;
+    let s=50;s+=fw*50;s-=uw*40;
+    for(const e of["木","火","土","金","水"]){if(c[e]===0&&(dEl[e]||0)>=0.15)s+=10;}
+    const dm=summary.dayMasterElement;
+    if(summary.dayMasterStrength==="强"&&(dEl[dm]||0)>=0.25)s-=10;
+    if(summary.dayMasterStrength==="弱"&&(dEl[dm]||0)>=0.25)s+=10;
+    s=Math.max(0,Math.min(100,s));
+    let v,ve;
+    if(s>=80){v="大吉 ⭐⭐⭐⭐⭐";ve="Excellent Match";}
+    else if(s>=65){v="吉 ⭐⭐⭐⭐";ve="Good Match";}
+    else if(s>=50){v="中吉 ⭐⭐⭐";ve="Moderate Match";}
+    else if(s>=35){v="平 ⭐⭐";ve="Fair Match";}
+    else{v="忌 ⭐";ve="Poor Match";}
+    const es={};for(const e of["木","火","土","金","水"]){
+        const w=dEl[e]||0;if(fav.has(e))es[e]=Math.min(100,50+w*50);else if(unfav.has(e))es[e]=Math.max(0,50-w*40);else es[e]=50;}
+    return{totalScore:Math.round(s*10)/10,verdict:v,verdictEn:ve,elScores:es};
+}
+
+// ═══════════════════════════════════════════════════════════
+// Curated City Data (with living info)
+// ═══════════════════════════════════════════════════════════
+const CURATED_CITIES = {
+    beijing:{
+        city:"北京",cityEn:"Beijing",country:"中国",countryEn:"China",
+        desc:"中国首都，北方政治文化中心",descEn:"Capital of China, political & cultural center",
+        districts:{
+            "东城区":{木:0.35,火:0.15,土:0.20,金:0.15,水:0.15,dir:"东",d:"皇城东侧，木气旺盛，文化底蕴深厚",dEn:"East of Imperial City, strong Wood energy",
+                transit:["地铁1/2/5号线"],food:["簋街夜市","王府井小吃"],nightlife:["三里屯"],school:["景山学校"],safety:["高"],cost:["💰💰💰💰"],culture:["故宫·国子监"],nature:["景山公园"]},
+            "西城区":{木:0.15,火:0.15,土:0.20,金:0.35,水:0.15,dir:"西",d:"皇城西侧，金气旺盛，金融街所在地",dEn:"West of Imperial City, Financial Street",
+                transit:["地铁1/2/4/7号线"],food:["牛街清真小吃"],nightlife:["后海酒吧街"],school:["北京四中"],safety:["高"],cost:["💰💰💰💰"],culture:["什刹海·白塔寺"],nature:["北海公园"]},
+            "朝阳区":{木:0.25,火:0.30,土:0.15,金:0.15,水:0.15,dir:"东",d:"CBD和使馆区，木火相生，充满活力",dEn:"CBD & embassy district, energetic",
+                transit:["地铁1/6/10/14号线"],food:["望京韩国街"],nightlife:["工体·三里屯"],school:["朝阳外国语"],safety:["中"],cost:["💰💰💰💰💰"],culture:["798艺术区"],nature:["朝阳公园·奥林匹克森林公园"]},
+            "海淀区":{木:0.30,火:0.20,土:0.15,金:0.15,水:0.20,dir:"西北",d:"高校云集，智慧之水旺盛",dEn:"University district, Water energy strong",
+                transit:["地铁4/10/13/15号线"],food:["五道口各国美食"],nightlife:["五道口"],school:["清华·北大·人大"],safety:["高"],cost:["💰💰💰"],culture:["国家图书馆·颐和园"],nature:["颐和园·百望山"]},
+            "丰台区":{木:0.15,火:0.15,土:0.40,金:0.15,水:0.15,dir:"南",d:"南城土气厚重，生活气息浓",dEn:"South Beijing, strong Earth energy",
+                transit:["地铁9/10/14/16号线"],food:["草桥小吃"],nightlife:["丽泽商圈"],school:["北京十二中"],safety:["中"],cost:["💰💰"],culture:["卢沟桥·世界公园"],nature:["丰台花园"]},
+            "通州区":{木:0.25,火:0.15,土:0.15,金:0.15,水:0.30,dir:"东",d:"城市副中心，运河水气旺盛",dEn:"Sub-center, Water energy from Canal",
+                transit:["地铁6/7号线·八通线"],food:["运河美食街"],nightlife:["万达广场"],school:["运河中学"],safety:["中"],cost:["💰"],culture:["大运河博物馆"],nature:["大运河森林公园"]},
+            "密云区":{木:0.25,火:0.10,土:0.15,金:0.15,水:0.35,dir:"东北",d:"密云水库，水气最盛",dEn:"Miyun Reservoir, strongest Water",
+                transit:["公交980快"],food:["密云水库鱼"],nightlife:["极少"],school:["密云二中"],safety:["高"],cost:["💰"],culture:["古北水镇"],nature:["密云水库·雾灵山"]}
+        }
+    },
+    shanghai:{
+        city:"上海",cityEn:"Shanghai",country:"中国",countryEn:"China",
+        desc:"东方明珠，水木相生",descEn:"Pearl of the Orient, Water & Wood",
+        districts:{
+            "黄浦区":{木:0.15,火:0.20,土:0.15,金:0.30,水:0.20,dir:"中",d:"南京路·外滩，金气最旺",dEn:"Nanjing Rd & Bund, strongest Metal",
+                transit:["地铁1/2/8/10号线"],food:["南京路小吃·城隍庙"],nightlife:["外滩酒吧"],school:["格致中学"],safety:["高"],cost:["💰💰💰💰💰"],culture:["外滩·豫园"],nature:["人民公园"]},
+            "静安区":{木:0.15,火:0.15,土:0.25,金:0.25,水:0.20,dir:"中",d:"静安寺区域，土金稳重",dEn:"Jing'an Temple area, Earth & Metal",
+                transit:["地铁2/7/12/13号线"],food:["静安寺素食·南京西路"],nightlife:["静安寺酒吧街"],school:["静安一师附小"],safety:["高"],cost:["💰💰💰💰"],culture:["静安寺·张园"],nature:["静安公园"]},
+            "徐汇区":{木:0.30,火:0.15,土:0.15,金:0.15,水:0.25,dir:"南",d:"交大·徐家汇，木水旺盛",dEn:"SJTU & Xujiahui, Wood & Water",
+                transit:["地铁1/3/4/7/9/11号线"],food:["徐家汇美食城"],nightlife:["衡山路酒吧"],school:["交大·南洋模范"],safety:["高"],cost:["💰💰💰💰"],culture:["徐家汇天主堂·武康路"],nature:["桂林公园"]},
+            "浦东新区":{木:0.20,火:0.25,土:0.15,金:0.25,水:0.15,dir:"东",d:"陆家嘴金融区，火金交辉",dEn:"Lujiazui financial, Fire & Metal",
+                transit:["地铁2/4/6/7/9/16号线"],food:["正大广场美食"],nightlife:["陆家嘴滨江"],school:["上海中学浦东"],safety:["中"],cost:["💰💰💰💰💰"],culture:["东方明珠·上海科技馆"],nature:["世纪公园"]},
+            "杨浦区":{木:0.25,火:0.15,土:0.15,金:0.10,水:0.35,dir:"东",d:"复旦·五角场，水木相生",dEn:"Fudan & Wujiaochang, Water & Wood",
+                transit:["地铁8/10/12号线"],food:["五角场美食圈"],nightlife:["大学路"],school:["复旦·同济"],safety:["中"],cost:["💰💰💰"],culture:["江湾体育场"],nature:["黄兴公园"]},
+            "松江区":{木:0.30,火:0.15,土:0.20,金:0.15,水:0.20,dir:"西南",d:"大学城，木气旺盛",dEn:"University City, strong Wood",
+                transit:["地铁9号线"],food:["松江老街"],nightlife:["大学城周边"],school:["上外·东华·华政"],safety:["中"],cost:["💰"],culture:["松江古城·泰晤士小镇"],nature:["佘山·辰山植物园"]}
+        }
+    },
+    london:{
+        city:"伦敦",cityEn:"London",country:"英国",countryEn:"UK",
+        desc:"世界金融中心，金水相生",descEn:"Global financial center, Metal & Water",
+        districts:{
+            "City of London":{木:0.10,火:0.20,土:0.15,金:0.40,水:0.15,dir:"中",d:"金融城，全球金气最盛之地",dEn:"The Square Mile, strongest Metal globally",
+                transit:["Tube: Bank·Liverpool St·Moorgate"],food:["Leadenhall Market"],nightlife:["Limited — financial"],school:["City of London School"],safety:["High"],cost:["💰💰💰💰💰💰"],culture:["St Paul's·Tower of London"],nature:["Postman's Park"]},
+            "Westminster":{木:0.15,火:0.15,土:0.25,金:0.25,水:0.20,dir:"中",d:"政治中心，土金稳重",dEn:"Political heart, Earth & Metal",
+                transit:["Tube: Westminster·Victoria·Green Park"],food:["Mayfair restaurants"],nightlife:["Soho·West End"],school:["Westminster School"],safety:["High"],cost:["💰💰💰💰💰"],culture:["Big Ben·Buckingham Palace"],nature:["St James's Park"]},
+            "Camden":{木:0.35,火:0.20,土:0.15,金:0.10,水:0.20,dir:"北",d:"音乐与创意，木火旺盛",dEn:"Music & creativity, Wood & Fire",
+                transit:["Tube: Camden Town·Kentish Town"],food:["Camden Market street food"],nightlife:["Camden pubs·live music"],school:["UCL nearby"],safety:["Medium"],cost:["💰💰💰"],culture:["Camden Market·Regent's Canal"],nature:["Regent's Park·Hampstead Heath"]},
+            "Shoreditch":{木:0.30,火:0.30,土:0.15,金:0.10,水:0.15,dir:"东",d:"科技与艺术区，木火最旺",dEn:"Tech & arts, strongest Wood & Fire",
+                transit:["Tube: Old Street·Shoreditch High St"],food:["Brick Lane curries·street food"],nightlife:["Boxpark·night clubs"],school:["—"],safety:["Medium"],cost:["💰💰💰"],culture:["Brick Lane·street art"],nature:["Shoreditch Park"]},
+            "Greenwich":{木:0.25,火:0.10,土:0.20,金:0.15,水:0.30,dir:"东南",d:"泰晤士河畔，水木相生",dEn:"Thames riverside, Water & Wood",
+                transit:["DLR: Cutty Sark·Greenwich"],food:["Greenwich Market"],nightlife:["Greenwich pubs"],school:["University of Greenwich"],safety:["Medium"],cost:["💰💰💰"],culture:["Royal Observatory·Cutty Sark"],nature:["Greenwich Park·Thames Path"]}
+        }
+    },
+    newyork:{
+        city:"纽约",cityEn:"New York City",country:"美国",countryEn:"USA",
+        desc:"世界之都，金火交辉",descEn:"Capital of the world, Metal & Fire",
+        districts:{
+            "Manhattan Downtown":{木:0.10,火:0.20,土:0.15,金:0.40,水:0.15,dir:"中",d:"金融区，金气最盛",dEn:"Financial District, strongest Metal",
+                transit:["Subway: 1/2/3/4/5/A/C/J/Z"],food:["FiDi cafes"],nightlife:["Limited after work"],school:["NYU Poly nearby"],safety:["Medium"],cost:["💰💰💰💰💰💰"],culture:["Wall Street·9/11 Memorial"],nature:["Battery Park"]},
+            "Midtown Manhattan":{木:0.15,火:0.25,土:0.20,金:0.25,水:0.15,dir:"中",d:"商业中心，火金交辉",dEn:"Commercial center, Fire & Metal",
+                transit:["Subway: 1-7·N/Q/R/S/A/C/E"],food:["Times Square·Koreatown"],nightlife:["Broadway·Times Square"],school:["Baruch College"],safety:["Medium"],cost:["💰💰💰💰💰💰"],culture:["Broadway·MoMA·Rockefeller"],nature:["Central Park south"]},
+            "Williamsburg":{木:0.35,火:0.25,土:0.10,金:0.10,水:0.20,dir:"东",d:"创意社区，木火最旺",dEn:"Creative community, Wood & Fire",
+                transit:["Subway: L/G/J/M/Z"],food:["Williamsburg food scene"],nightlife:["Bars·live music"],school:["—"],safety:["Medium"],cost:["💰💰💰"],culture:["Brooklyn Art Cluster"],nature:["McCarren Park"]},
+            "West Village":{木:0.25,火:0.20,土:0.15,金:0.15,水:0.25,dir:"西",d:"文艺社区，木水相生",dEn:"Artistic community, Wood & Water",
+                transit:["Subway: 1/2/3/A/C/E/F/M"],food:["West Village dining"],nightlife:["Jazz bars"],school:["NYU nearby"],safety:["High"],cost:["💰💰💰💰💰"],culture:["Jazz clubs·Washington Sq"],nature:["Washington Square·Hudson River"]}
+        }
+    },
+    tokyo:{
+        city:"东京",cityEn:"Tokyo",country:"日本",countryEn:"Japan",
+        desc:"亚洲枢纽，木金交辉",descEn:"Asian hub, Wood & Metal",
+        districts:{
+            "渋谷区":{木:0.25,火:0.30,土:0.15,金:0.15,水:0.15,dir:"西",d:"年轻人文化中心，火气旺盛",dEn:"Youth culture hub, strong Fire",
+                transit:["JR: 渋谷·銀座線·半蔵門線"],food:["渋谷美食街"],nightlife:["渋谷夜生活最丰富"],school:["青山学院"],safety:["Medium"],cost:["💰💰💰💰"],culture:["渋谷109·Bunkamura"],nature:["代代木公园"]},
+            "文京区":{木:0.30,火:0.10,土:0.15,金:0.15,水:0.30,dir:"北",d:"东京大学所在，水木旺盛",dEn:"Tokyo University area, Water & Wood",
+                transit:["地下鉄: 丸之内線·南北線"],food:["本乡学生食堂"],nightlife:["有限"],school:["东京大学"],safety:["High"],cost:["💰💰💰"],culture:["东京大学·根津神社"],nature:["小石川植物園"]},
+            "港区":{木:0.15,火:0.15,土:0.20,金:0.30,水:0.20,dir:"南",d:"高端商务区，金气旺盛",dEn:"High-end business, strong Metal",
+                transit:["地下鉄: 銀座線·日比谷線"],food:["虎之门·麻布十番高级餐厅"],nightlife:["六本木·麻布"],school:["庆应义塾附近"],safety:["High"],cost:["💰💰💰💰💰💰"],culture:["六本木ヒルズ·东京塔"],nature:["芝公园"]},
+            "世田谷区":{木:0.30,火:0.15,土:0.15,金:0.15,水:0.25,dir:"南",d:"住宅区，木水温和",dEn:"Residential area, Wood & Water",
+                transit:["地下鉄: 半蔵門線·東急線"],food:["三轩茶屋咖啡馆"],nightlife:["下北泽live house"],school:["东京农工大附近"],safety:["High"],cost:["💰💰💰"],culture:["下北泽·三轩茶屋"],nature:["砧公园"]}
+        }
+    }
+};
+
+// ═══════════════════════════════════════════════════════════
+// Global Auto-derivation (same as geo_elements.py)
+// ═══════════════════════════════════════════════════════════
+const WORLD_CITIES = {
+    beijing:("北京","Beijing","中国",39.9042,116.4074),shanghai:("上海","Shanghai","中国",31.2304,121.4737),
+    shenzhen:("深圳","Shenzhen","中国",22.5431,114.0579),guangzhou:("广州","Guangzhou","中国",23.1291,113.2644),
+    chengdu:("成都","Chengdu","中国",30.5728,104.0668),hangzhou:("杭州","Hangzhou","中国",30.2741,120.1551),
+    nanjing:("南京","Nanjing","中国",32.0603,118.7969),xian:("西安","Xi'an","中国",34.3416,108.9398),
+    wuhan:("武汉","Wuhan","中国",30.5928,114.3055),hongkong:("香港","Hong Kong","中国",22.3193,114.1694),
+    tokyo:("东京","Tokyo","日本",35.6762,139.6503),osaka:("大阪","Osaka","日本",34.6937,135.5023),
+    seoul:("首尔","Seoul","韩国",37.5665,126.9780),singapore:("新加坡","Singapore","新加坡",1.3521,103.8198),
+    bangkok:("曼谷","Bangkok","泰国",13.7563,100.5018),dubai:("迪拜","Dubai","阿联酋",25.2048,55.2708),
+    mumbai:("孟买","Mumbai","印度",19.0760,72.8777),istanbul:("伊斯坦布尔","Istanbul","土耳其",41.0082,28.9784),
+    london:("伦敦","London","英国",51.5074,-0.1278),paris:("巴黎","Paris","法国",48.8566,2.3522),
+    berlin:("柏林","Berlin","德国",52.5200,13.4050),madrid:("马德里","Madrid","西班牙",40.4168,-3.7038),
+    rome:("罗马","Rome","意大利",41.9028,12.4964),moscow:("莫斯科","Moscow","俄罗斯",55.7558,37.6173),
+    barcelona:("巴塞罗那","Barcelona","西班牙",41.3874,2.1686),amsterdam:("阿姆斯特丹","Amsterdam","荷兰",52.3676,4.9041),
+    vienna:("维也纳","Vienna","奥地利",48.2082,16.3738),zurich:("苏黎世","Zurich","瑞士",47.3769,8.5417),
+    newyork:("纽约","New York City","美国",40.7128,-74.0060),los_angeles:("洛杉矶","Los Angeles","美国",34.0522,-118.2437),
+    san_francisco:("旧金山","San Francisco","美国",37.7749,-122.4194),chicago:("芝加哥","Chicago","美国",41.8781,-87.6298),
+    boston:("波士顿","Boston","美国",42.3601,-71.0589),seattle:("西雅图","Seattle","美国",47.6062,-122.3321),
+    toronto:("多伦多","Toronto","加拿大",43.6532,-79.3832),vancouver:("温哥华","Vancouver","加拿大",49.2827,-123.1207),
+    sydney:("悉尼","Sydney","澳大利亚",-33.8688,151.2093),melbourne:("墨尔本","Melbourne","澳大利亚",-37.8136,144.9631),
+    auckland:("奥克兰","Auckland","新西兰",-36.8485,174.7633),
+    sao_paulo:("圣保罗","São Paulo","巴西",-23.5505,-46.6333),cairo:("开罗","Cairo","埃及",30.0444,31.2357),
+    lagos:("拉各斯","Lagos","尼日利亚",6.5244,3.3792),nairobi:("内罗毕","Nairobi","肯尼亚",-1.2921,36.8219),
+    dublin:("都柏林","Dublin","爱尔兰",53.3498,-6.2603),helsinki:("赫尔辛基","Helsinki","芬兰",60.1699,24.9384),
+    portland:("波特兰","Portland","美国",45.5055,-122.6750),denver:("丹佛","Denver","美国",39.7392,-104.9903),
+    miami:("迈阿密","Miami","美国",25.7617,-80.1918),atlanta:("亚特兰大","Atlanta","美国",33.7490,-84.3880),
+    munich:("慕尼黑","Munich","德国",48.1351,11.5820),milan:("米兰","Milan","意大利",45.4642,9.1900),
+    prague:("布拉格","Prague","捷克",50.0755,14.4378),stockholm:("斯德哥尔摩","Stockholm","瑞典",59.3293,18.0686),
+    lisbon:("里斯本","Lisbon","葡萄牙",38.7223,-9.1393),edinburgh:("爱丁堡","Edinburgh","英国",55.9533,-3.1883),
+    brussels:("布鲁塞尔","Brussels","比利时",50.8503,4.3517),copenhagen:("哥本哈根","Copenhagen","丹麦",55.6761,12.5683),
+    oslo:("奥斯陆","Oslo","挪威",59.9139,10.7522),warsaw:("华沙","Warsaw","波兰",52.2297,21.0122),
+    athens:("雅典","Athens","希腊",37.9838,23.7275),
+    rio:("里约","Rio de Janeiro","巴西",-22.9068,-43.1729),cape_town:("开普敦","Cape Town","南非",-33.9249,18.4241),
+    casablanca:("卡萨布兰卡","Casablanca","摩洛哥",33.5731,-7.5898),
+    bangalore:("班加罗尔","Bangalore","印度",12.9716,77.5946),delhi:("德里","Delhi","印度",28.7041,77.1025),
+    kuala_lumpur:("吉隆坡","Kuala Lumpur","马来西亚",3.1390,101.6869),
+    manila:("马尼拉","Manila","菲律宾",14.5995,120.9842),jakarta:("雅加达","Jakarta","印尼",-6.2088,106.8456),
+    ho_chi_minh:("胡志明","Ho Chi Minh","越南",10.8231,106.6297),
+    mexico_city:("墨西哥城","Mexico City","墨西哥",19.4326,-99.1332),
+    houston:("休斯顿","Houston","美国",29.7604,-95.3698),austin:("奥斯汀","Austin","美国",30.2672,-97.7431),
+    brisbane:("布里斯班","Brisbane","澳大利亚",-27.4698,153.0251),perth:("珀斯","Perth","澳大利亚",-31.9505,115.8605),
+    fukuoka:("福冈","Fukuoka","日本",33.5904,130.4017),sapporo:("札幌","Sapporo","日本",43.0621,141.3544),
+    nagoya:("名古屋","Nagoya","日本",35.1815,136.9069),busan:("釜山","Busan","韩国",35.1796,129.0756),
+    montreal:("蒙特利尔","Montreal","加拿大",45.5017,-73.5673),
+    washington_dc:("华盛顿","Washington DC","美国",38.9072,-77.0369),
+    suzhou:("苏州","Suzhou","中国",31.2990,120.5853),tianjin:("天津","Tianjin","中国",39.3434,117.3616),
+    harbin:("哈尔滨","Harbin","中国",45.8038,126.5350),kunming:("昆明","Kunming","中国",25.0389,102.7183),
+    dalian:("大连","Dalian","中国",38.9140,121.6147),changsha:("长沙","Changsha","中国",28.2282,112.9388),
+    zhengzhou:("郑州","Zhengzhou","中国",34.7466,113.6254),qingdao:("青岛","Qingdao","中国",36.0671,120.3826)
+};
+
+function lookupCityJS(name){
+    const nl=name.toLowerCase().replace(/[\s\-'.]/g,"");
+    for(const[k,v]of Object.entries(WORLD_CITIES)){
+        if(k.replace("_","")===nl)return{key:k,zh:v[0],en:v[1],country:v[2],lat:v[3],lon:v[4]};
+    }
+    for(const[k,v]of Object.entries(WORLD_CITIES)){
+        if(v[0]===name)return{key:k,zh:v[0],en:v[1],country:v[2],lat:v[3],lon:v[4]};
+    }
+    for(const[k,v]of Object.entries(WORLD_CITIES)){
+        if(v[1].toLowerCase().replace(/[\s\-'.]/g,"")===nl)return{key:k,zh:v[0],en:v[1],country:v[2],lat:v[3],lon:v[4]};
+    }
+    return null;
+}
+
+function calcCityElJS(lat,lon){
+    const b={"木":0.20,"火":0.20,"土":0.20,"金":0.20,"水":0.20};
+    const al=Math.abs(lat);
+    if(al>=50){b["水"]+=0.10;b["火"]-=0.05;b["土"]+=0.05;}
+    else if(al>=35){b["土"]+=0.05;}
+    else if(al>=23){b["火"]+=0.05;b["水"]-=0.05;}
+    else{b["火"]+=0.10;b["水"]-=0.05;}
+    if(lon>=100&&lon<=145){b["木"]+=0.05;b["金"]-=0.05;}
+    else if(lon>=-10&&lon<=40){b["金"]+=0.05;b["木"]-=0.05;}
+    else if(lon>=-130&&lon<=-60){b["金"]+=0.05;b["火"]+=0.05;b["木"]-=0.05;b["水"]-=0.05;}
+    else if(lon>=40&&lon<=65){b["火"]+=0.10;b["水"]-=0.05;b["金"]+=0.05;}
+    else if(lon<=-35||(lon>=20&&lat<0)){b["木"]+=0.05;b["火"]+=0.05;b["金"]-=0.05;}
+    for(const e in b)b[e]=Math.max(0.10,Math.min(0.40,b[e]));
+    let t=Object.values(b).reduce((s,v)=>s+v,0);
+    if(t!==1){for(const e in b)b[e]=Math.round(b[e]/t*10000)/10000;}
+    t=Object.values(b).reduce((s,v)=>s+v,0);const d=1-t;
+    const mE=Object.entries(b).sort((a,c)=>c[1]-a[1])[0][0];b[mE]=Math.round((b[mE]+d)*10000)/10000;
+    return b;
+}
+
+function autoGenDistrictsJS(ci){
+    const cityEl=calcCityElJS(ci.lat,ci.lon);const ds={};
+    const dirs=[["东","East","东",{"木":0.08}],["南","South","南",{"火":0.08}],["西","West","西",{"金":0.08}],["北","North","北",{"水":0.08}],["中","Central","中",{"土":0.08}]];
+    for(const[dZh,dEn,dirKey,boost]of dirs){
+        const el={...cityEl};for(const[e,v]of Object.entries(boost))el[e]+=v;
+        const others=Object.keys(el).filter(e=>!boost[e]);const per=Object.values(boost).reduce((s,v)=>s+v,0)/others.length;
+        for(const e of others)el[e]-=per;
+        for(const e in el)el[e]=Math.max(0.10,Math.min(0.40,el[e]));
+        let t=Object.values(el).reduce((s,v)=>s+v,0);for(const e in el)el[e]=Math.round(el[e]/t*10000)/10000;
+        t=Object.values(el).reduce((s,v)=>s+v,0);const mE=Object.entries(el).sort((a,c)=>c[1]-a[1])[0][0];el[mE]=Math.round((el[mE]+(1-t))*10000)/10000;
+        const nZh=`${ci.zh}${dZh}部`,nEn=`${dEn} ${ci.en}`;
+        ds[nZh]={elements:el,d:`${ci.zh}的${dZh}部区域`,dEn:`The ${dEn.toLowerCase()} part of ${ci.en}`,living:autoLivingTags(dirKey)};
+    }
+    const feats=[
+        ["海滨区",`${ci.en} Seaside`,"waterfront",{"水":0.15,"火":-0.05}],
+        ["商业中心",`${ci.en} Downtown`,"commercial",{"金":0.10,"火":0.05}],
+        ["大学区",`${ci.en} University Area`,"university",{"木":0.10,"水":0.05}],
+        ["老城区",`${ci.en} Old Town`,"old_city",{"土":0.08,"金":0.05}],
+        ["新开发区",`${ci.en} New Development`,"new_dev",{"火":0.08,"金":0.05}]
+    ];
+    for(const[nZh,nEn,featKey,boost]of feats){
+        const el={...cityEl};for(const[e,v]of Object.entries(boost))el[e]+=v;
+        const neutral=Object.keys(el).filter(e=>!boost[e]||boost[e]<=0);
+        if(neutral.length){const per=Object.values(boost).reduce((s,v)=>s+v+Math.abs(v),0)/neutral.length;for(const e of neutral)el[e]-=per;}
+        for(const e in el)el[e]=Math.max(0.10,Math.min(0.40,el[e]));
+        let t=Object.values(el).reduce((s,v)=>s+v,0);for(const e in el)el[e]=Math.round(el[e]/t*10000)/10000;
+        t=Object.values(el).reduce((s,v)=>s+v,0);const mE=Object.entries(el).sort((a,c)=>c[1]-a[1])[0][0];el[mE]=Math.round((el[mE]+(1-t))*10000)/10000;
+        ds[nZh]={elements:el,d:`${ci.zh}的${nZh.replace('区','')}`,dEn:`${nEn} of ${ci.en}`,living:featLivingTags(featKey)};
+    }
+    return ds;
+}
+
+function autoLivingTags(dir){
+    const m={
+        "东":{transit:["Good transit"],food:["Local dining"],nightlife:["Varies"],school:["Nearby schools"],safety:["Research needed"],cost:["💰💰💰"],culture:["Local culture"],nature:["Area parks"]},
+        "南":{transit:["Good transit"],food:["Local dining"],nightlife:["Varies"],school:["Nearby schools"],safety:["Research needed"],cost:["💰💰💰"],culture:["Local culture"],nature:["Area parks"]},
+        "西":{transit:["Public transit"],food:["Local dining"],nightlife:["Varies"],school:["Nearby schools"],safety:["Research needed"],cost:["💰💰💰"],culture:["Local culture"],nature:["Area parks"]},
+        "北":{transit:["Public transit"],food:["Local dining"],nightlife:["Varies"],school:["Nearby schools"],safety:["Research needed"],cost:["💰💰💰"],culture:["Local culture"],nature:["Area parks"]},
+        "中":{transit:["Metro/bus hub"],food:["Diverse dining"],nightlife:["City center"],school:["Various"],safety:["Medium"],cost:["💰💰💰💰"],culture:["City landmarks"],nature:["City parks"]}
+    };
+    return m[dir]||m["中"];
+}
+function featLivingTags(feat){
+    const m={
+        waterfront:{transit:["Ferry·coastal bus"],food:["Seafood restaurants"],nightlife:["Beach bars"],school:["Few"],safety:["Medium"],cost:["💰💰💰💰"],culture:["Harbor culture"],nature:["Beach·promenade"]},
+        commercial:{transit:["Metro hub"],food:["Business dining"],nightlife:["After-work bars"],school:["Few"],safety:["Medium"],cost:["💰💰💰💰💰"],culture:["Shopping·office towers"],nature:["City park"]},
+        university:{transit:["Campus bus·metro"],food:["Student cafés"],nightlife:["Campus events"],school:["Top universities"],safety:["High"],cost:["💰💰"],culture:["Libraries·museums"],nature:["Campus green"]},
+        old_city:{transit:["Historic lines"],food:["Traditional food"],nightlife:["Tea houses"],school:["Historic schools"],safety:["Medium"],cost:["💰💰💰"],culture:["Historic buildings·museums"],nature:["Classic gardens"]},
+        new_dev:{transit:["New lines"],food:["Chain dining"],nightlife:["New district"],school:["New schools"],safety:["Medium"],cost:["💰💰"],culture:["Modern architecture"],nature:["New parks"]}
+    };
+    return m[feat]||{transit:["Public transit"],food:["Local dining"],nightlife:["Varies"],school:["Nearby"],safety:["Research"],cost:["💰💰💰"],culture:["Local"],nature:["Green space"]};
+}
+
+// ═══════════════════════════════════════════════════════════
+// UI Logic
+// ═══════════════════════════════════════════════════════════
+const cityInput=document.getElementById('cityInput');
+const sugBox=document.getElementById('citySuggestions');
+let selectedCityKey='';
+
+cityInput.addEventListener('input',function(){
+    const val=this.value.trim().toLowerCase().replace(/[\s\-'.]/g,"");
+    if(!val){sugBox.style.display='none';return;}
+    let html='';let count=0;
+    for(const[k,d]of Object.entries(CURATED_CITIES)){
+        const kc=k.replace("_","");
+        if(kc.includes(val)||d.city.includes(this.value.trim())||d.cityEn.toLowerCase().replace(/[\s\-'.]/g,"").includes(val)){
+            html+=`<div class="sug-item" onclick="selectCity('${k}')">${d.city} / ${d.cityEn} · ${d.country}<span class="verified-badge">⭐ ${LANG==='zh'?'精选':'Curated'}</span></div>`;
+            count++;
+        }
+    }
+    for(const[k,v]of Object.entries(WORLD_CITIES)){
+        if(count>15)break;
+        const kc=k.replace("_","");
+        if(kc.includes(val)||v[0].includes(this.value.trim())||v[1].toLowerCase().replace(/[\s\-'.]/g,"").includes(val)){
+            const isCur=CURATED_CITIES[k]?`<span class="verified-badge">⭐ ${LANG==='zh'?'精选':'Curated'}</span>`:'';
+            html+=`<div class="sug-item" onclick="selectCity('${k}')">${v[0]} / ${v[1]} · ${v[2]}${isCur}</div>`;
+            count++;
+        }
+    }
+    if(html){sugBox.innerHTML=html;sugBox.style.display='block';}else{sugBox.style.display='none';}
+});
+cityInput.addEventListener('blur',()=>{setTimeout(()=>sugBox.style.display='none',200);});
+
+function selectCity(key){
+    selectedCityKey=key;
+    const cur=CURATED_CITIES[key];
+    if(cur){cityInput.value=`${cur.city} / ${cur.cityEn}`;}
+    else{const wc=WORLD_CITIES[key];if(wc)cityInput.value=`${wc[0]} / ${wc[1]}`;}
+    sugBox.style.display='none';
+}
+
+function doMatch(){
+    const y=parseInt(document.getElementById('year').value);
+    const m=parseInt(document.getElementById('month').value);
+    const d=parseInt(document.getElementById('day').value);
+    const h=parseInt(document.getElementById('hour').value);
+    const cityName=cityInput.value.trim();
+    if(!cityName){alert(t('alertNoCity'));return;}
+    document.getElementById('spinner').classList.add('visible');
+    document.getElementById('results').classList.remove('visible');
+
+    setTimeout(()=>{
+        const bazi=calcBazi(y,m,d,h);
+        const summary=getElementSummary(bazi);
+        let cityData=null,isVerified=false;
+        for(const[k,data]of Object.entries(CURATED_CITIES)){
+            const nc=cityName.toLowerCase().replace(/[\s\-'.]/g,"");
+            if(k===selectedCityKey||k.replace("_","")===nc||data.city===cityName||data.cityEn.toLowerCase().replace(/[\s\-'.]/g,"")===nc||data.city===cityName.split('/')[0].trim()){
+                cityData=data;isVerified=true;break;
+            }
+        }
+        if(!cityData){
+            const ci=lookupCityJS(cityName)||lookupCityJS(selectedCityKey);
+            if(ci){
+                const ad=autoGenDistrictsJS(ci);
+                const distObj={};for(const[name,info]of Object.entries(ad)){
+                    distObj[name]={木:info.elements["木"],火:info.elements["火"],土:info.elements["土"],金:info.elements["金"],水:info.elements["水"],
+                        d:info.d,dEn:info.dEn,living:info.living};
+                }
+                cityData={city:ci.zh,cityEn:ci.en,country:ci.country,countryEn:ci.country,desc:"Auto-derived",descEn:"Auto-derived from coordinates",districts:distObj};
+                isVerified=false;
+            }
+        }
+        if(!cityData){alert(t('alertNotFound'));document.getElementById('spinner').classList.remove('visible');return;}
+
+        const matches=[];
+        for(const[dName,dInfo]of Object.entries(cityData.districts)){
+            const dEl={"木":dInfo["木"]||0.20,"火":dInfo["火"]||0.20,"土":dInfo["土"]||0.20,"金":dInfo["金"]||0.20,"水":dInfo["水"]||0.20};
+            const result=matchDistrict(summary,dEl);
+            matches.push({name:dName,score:result.totalScore,verdict:result.verdict,verdictEn:result.verdictEn,
+                elScores:result.elScores,desc:dInfo.d||"",descEn:dInfo.dEn||"",living:dInfo.living||null,dEl:dEl});
+        }
+        // Deduplicate & sort
+        const seen=new Set();const final=[];
+        for(const m of matches.sort((a,b)=>b.score-a.score)){
+            const k=m.score.toFixed(1)+'|'+m.name;
+            if(!seen.has(k)){seen.add(k);final.push(m);}
+        }
+        // Remove duplicate EN names if ZH exists with same score
+        const zhN=final.filter(m=>/[\u4e00-\u9fff]/.test(m.name));
+        const enN=final.filter(m=>!/[\u4e00-\u9fff]/.test(m.name));
+        const zhS=new Set(zhN.map(m=>m.score.toFixed(1)));
+        const filteredEn=enN.filter(m=>!zhS.has(m.score.toFixed(1)));
+        const allMatches=[...zhN,...filteredEn].sort((a,b)=>b.score-a.score);
+
+        // Store for language toggle re-render
+        window._lastResult={bazi,summary,cityData,allMatches,isVerified};
+
+        renderResults(bazi,summary,cityData,allMatches,isVerified);
+        document.getElementById('spinner').classList.remove('visible');
+        document.getElementById('results').classList.add('visible');
+    },300);
+}
+
+function renderResults(bazi,summary,cityData,matches,isVerified){
+    // Bazi pillars
+    const pillars=['year','month','day','hour'];
+    const pLabels=[t('pillarYear'),t('pillarMonth'),t('pillarDay'),t('pillarHour')];
+    let ph='';
+    for(let i=0;i<4;i++){
+        const p=bazi[pillars[i]];
+        const gEl=GAN_ELEMENT[p.gan],zEl=ZHI_ELEMENT[p.zhi];
+        ph+=`<div class="pillar"><div class="pillar-label">${pLabels[i]}</div>
+            <div class="pillar-gan" style="color:${ELEMENT_COLOR[gEl]}">${p.gan}<span style="font-size:10px;opacity:0.7">${elName(gEl)}</span></div>
+            <div class="pillar-zhi" style="color:${ELEMENT_COLOR[zEl]}">${p.zhi}<span style="font-size:10px;opacity:0.7">${elName(zEl)}</span></div>
+            <div class="pillar-element">${ZHI_ANIMAL[p.zhi]||''}</div></div>`;
+    }
+    document.getElementById('baziPillars').innerHTML=ph;
+
+    // Summary
+    const dm=bazi.dayMaster,dmEl=bazi.dayMasterElement,strength=summary.dayMasterStrength;
+    const needText=strength==="弱"?t('needsHelp'):t('needsDrain');
+    document.getElementById('baziSummary').innerHTML=`<div style="font-size:14px;color:#555;line-height:1.6;margin-top:8px;">
+        🎯 ${t('dayMasterLabel')}:<strong style="color:${ELEMENT_COLOR[dmEl]}">${dm}(${elName(dmEl)})</strong> · ${t('strengthLabel')}<strong>${strength==="强"?t('strongLabel'):t('weakLabel')}</strong><br>
+        💪 ${needText}</div>`;
+
+    // Element bars
+    let bh='';
+    for(const[e,c]of Object.entries(summary.counts)){
+        const pct=c/8*100;
+        bh+=`<div class="element-bar-item"><div class="el-name" style="color:${ELEMENT_COLOR[e]}">${elName(e)}</div>
+            <div class="el-bar-wrap"><div class="el-bar-fill" style="width:${pct}%;background:${ELEMENT_COLOR[e]}"></div></div>
+            <div class="el-count">${c}/8</div></div>`;
+    }
+    document.getElementById('elementBars').innerHTML=bh;
+
+    // Tags
+    let th=`<div style="font-size:13px;color:#666;margin-bottom:4px;">${t('favLabel')}</div>`;
+    for(const e of summary.favorable){
+        th+=`<span class="el-tag favorable" style="background:${ELEMENT_COLOR[e]}22;color:${ELEMENT_COLOR[e]}">${elName(e)}(${dirName(e)}${t('dirLabel')})</span>`;
+    }
+    th+=`<div style="font-size:13px;color:#666;margin-bottom:4px;margin-top:8px;">${t('unfavLabel')}</div>`;
+    for(const e of summary.unfavorable){
+        th+=`<span class="el-tag unfavorable" style="background:${ELEMENT_COLOR[e]}22;color:${ELEMENT_COLOR[e]}">${elName(e)}(${dirName(e)}${t('dirLabel')})</span>`;
+    }
+    if(summary.mostLacking){
+        th+=`<div style="font-size:13px;color:#666;margin-top:8px;">${t('missingLabel')} <strong style="color:${ELEMENT_COLOR[summary.mostLacking]}">${elName(summary.mostLacking)}</strong></div>`;
+    }
+    document.getElementById('elementTags').innerHTML=th;
+
+    // City notice
+    const noticeEl=document.getElementById('cityNotice');
+    const cName=LANG==='zh'?cityData.city:cityData.cityEn;
+    if(isVerified){
+        noticeEl.innerHTML=`<div class="verified-notice good">${t('verifiedGood').replace('⭐ 精选城市','⭐ <strong>'+cName+'</strong>').replace('⭐ Curated city','⭐ <strong>'+cName+'</strong>')}</div>`;
+    }else{
+        noticeEl.innerHTML=`<div class="verified-notice warn">${t('verifiedWarn').replace('自动推算城市','<strong>'+cName+'</strong> — 自动推算').replace('Auto-derived city','<strong>'+cName+'</strong> — Auto-derived')}</div>`;
+    }
+
+    // Districts title
+    document.getElementById('districtsTitle').textContent=`${LANG==='zh'?'🏘️ '+cityData.city:cityData.cityEn} ${t('districtsTitle')}`;
+
+    // District list
+    let lh='';
+    for(let i=0;i<matches.length;i++){
+        const m=matches[i];
+        const isTop=i===0;
+        const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;
+        const sc=m.score>=80?'#2ecc71':m.score>=65?'#27ae60':m.score>=50?'#f39c12':m.score>=35?'#e67e22':'#e74c3c';
+        const vText=LANG==='zh'?m.verdict:m.verdictEn;
+        const dText=LANG==='zh'?m.desc:(m.descEn||m.desc);
+
+        // Living tags
+        let livingH='';
+        if(m.living){
+            const tm={transit:{icon:'🚇',cls:'transit'},food:{icon:'🍜',cls:'food'},nightlife:{icon:'🌙',cls:'nightlife'},
+                school:{icon:'📚',cls:'school'},safety:{icon:'🛡️',cls:'safety'},cost:{icon:'💰',cls:'cost'},
+                culture:{icon:'🎭',cls:'culture'},nature:{icon:'🌿',cls:'nature'}};
+            for(const[key,vals]of Object.entries(m.living)){
+                if(!vals||vals.length===0)continue;
+                const info=tm[key]||{icon:'📌',cls:''};
+                livingH+=`<span class="living-tag ${info.cls}">${info.icon} ${vals.join('·')}</span>`;
+            }
+        }
+
+        // Element detail
+        let edh='';
+        for(const[e,s]of Object.entries(m.elScores)){
+            edh+=`<div class="el-detail-item" style="background:${ELEMENT_COLOR[e]}15">
+                <div style="font-size:10px;color:#999">${elName(e)}</div>
+                <div class="el-val" style="color:${ELEMENT_COLOR[e]}">${s.toFixed(0)}</div></div>`;
+        }
+
+        // Element weight bars
+        let ewh='';
+        for(const[e,w]of Object.entries(m.dEl)){
+            ewh+=`<div style="flex:1;text-align:center;font-size:10px;">
+                <div style="color:${ELEMENT_COLOR[e]}">${elName(e)}</div>
+                <div style="height:16px;background:#f0f0f0;border-radius:3px;margin-top:2px;">
+                    <div style="height:100%;width:${w*100}%;background:${ELEMENT_COLOR[e]};border-radius:3px;opacity:0.6;"></div></div>
+                <div style="color:#999;margin-top:1px;">${(w*100).toFixed(0)}%</div></div>`;
+        }
+
+        const elLabel=LANG==='zh'?'区域五行构成':'District Elements';
+        const matchLabel=LANG==='zh'?'与你的匹配度细分':'Match Detail';
+
+        lh+=`<div class="district-item ${isTop?'top-match':''}">
+            <div class="district-header"><div>
+                <span style="font-size:18px">${medal}</span>
+                <span class="district-name">${m.name}</span></div>
+                <div class="compat-ring-wrap">
+                    <div class="compat-ring" style="background:${sc}">${m.score.toFixed(0)}</div>
+                    <span class="district-verdict">${vText}</span></div></div>
+            <div class="district-desc">${dText}</div>
+            ${livingH?`<div class="living-info">${livingH}</div>`:''}
+            <div style="margin-top:8px;font-size:12px;color:#888;">${elLabel}</div>
+            <div style="display:flex;gap:4px;margin-top:4px;">${ewh}</div>
+            <div style="margin-top:8px;font-size:12px;color:#888;">${matchLabel}</div>
+            <div class="element-detail-row">${edh}</div></div>`;
+    }
+    document.getElementById('districtsList').innerHTML=lh;
+}
+</script>
+
+</body>
+</html>

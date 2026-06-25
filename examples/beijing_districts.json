@@ -1,0 +1,52 @@
+{
+  "东城区": {
+    "木": 0.35,
+    "火": 0.15,
+    "土": 0.20,
+    "金": 0.15,
+    "水": 0.15,
+    "direction": "东",
+    "description": "皇城东侧，木气旺盛，文化底蕴深厚",
+    "description_en": "East of the Imperial City, strong Wood energy, profound cultural heritage"
+  },
+  "西城区": {
+    "木": 0.15,
+    "火": 0.15,
+    "土": 0.20,
+    "金": 0.35,
+    "水": 0.15,
+    "direction": "西",
+    "description": "皇城西侧，金气旺盛，金融街所在地",
+    "description_en": "West of the Imperial City, strong Metal energy, home to Financial Street"
+  },
+  "朝阳区": {
+    "木": 0.25,
+    "火": 0.30,
+    "土": 0.15,
+    "金": 0.15,
+    "水": 0.15,
+    "direction": "东",
+    "description": "东方木火相生，CBD 和使馆区，充满活力和创造力",
+    "description_en": "East side, Wood and Fire together, CBD and embassy district, full of energy"
+  },
+  "海淀区": {
+    "木": 0.30,
+    "火": 0.20,
+    "土": 0.15,
+    "金": 0.15,
+    "水": 0.20,
+    "direction": "西北",
+    "description": "高校云集，智慧之水旺盛，西山在侧",
+    "description_en": "University district, wisdom (Water) energy strong, near Western Hills"
+  },
+  "丰台区": {
+    "木": 0.15,
+    "火": 0.15,
+    "土": 0.40,
+    "金": 0.15,
+    "水": 0.15,
+    "direction": "南",
+    "description": "南城土气厚重，接地气，生活气息浓",
+    "description_en": "South Beijing, strong Earth energy, down-to-earth, lively neighborhoods"
+  }
+}

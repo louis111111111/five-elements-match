@@ -1,0 +1,18 @@
+{
+  "city": "柏林",
+  "city_en": "Berlin",
+  "country": "德国",
+  "country_en": "Germany",
+  "timezone": "Europe/Berlin",
+  "description": "欧洲创意之都，木火旺盛，自由奔放",
+  "description_en": "Europe's creative capital, strong Wood & Fire, free-spirited",
+  "districts": {
+    "Mitte": {"木": 0.20, "火": 0.20, "土": 0.25, "金": 0.20, "水": 0.15, "direction": "中", "description": "勃兰登堡门与政治中心，土金相生", "description_en": "Brandenburg Gate & politics, Earth & Metal"},
+    "Kreuzberg": {"木": 0.35, "火": 0.30, "土": 0.15, "金": 0.10, "水": 0.10, "direction": "南", "description": "多元文化与街头艺术，木火最旺", "description_en": "Multicultural & street art, strongest Wood & Fire"},
+    "Prenzlauer Berg": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东北", "description": "家庭友好社区，木气温和", "description_en": "Family-friendly, gentle Wood"},
+    "Charlottenburg": {"木": 0.20, "火": 0.15, "土": 0.25, "金": 0.25, "水": 0.15, "direction": "西", "description": "夏洛滕堡宫，土金相生", "description_en": "Charlottenburg Palace, Earth & Metal"},
+    "Friedrichshain": {"木": 0.30, "火": 0.30, "土": 0.15, "金": 0.10, "水": 0.15, "direction": "东", "description": "夜生活与创业，木火旺盛", "description_en": "Nightlife & startups, Wood & Fire"},
+    "Neukölln": {"木": 0.30, "火": 0.25, "土": 0.20, "金": 0.10, "水": 0.15, "direction": "南", "description": "新锐艺术家区，木火相生", "description_en": "Emerging artist hub, Wood & Fire"},
+    "Tempelhof": {"木": 0.25, "火": 0.15, "土": 0.25, "金": 0.15, "水": 0.20, "direction": "南", "description": "旧机场变公园，木土相生", "description_en": "Former airport park, Wood & Earth"}
+  }
+}

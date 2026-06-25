@@ -1,0 +1,20 @@
+{
+  "city": "新加坡",
+  "city_en": "Singapore",
+  "country": "新加坡",
+  "country_en": "Singapore",
+  "timezone": "Asia/Singapore",
+  "description": "花园城市，水木相生，热带火旺",
+  "description_en": "Garden city, Water & Wood, tropical Fire",
+  "districts": {
+    "Central Business District": {"木": 0.15, "火": 0.25, "土": 0.15, "金": 0.30, "水": 0.15, "direction": "南", "description": "金融核心，金火相生", "description_en": "Financial core, Metal & Fire"},
+    "Orchard": {"木": 0.20, "火": 0.25, "土": 0.20, "金": 0.20, "水": 0.15, "direction": "中", "description": "购物天堂，火土旺盛", "description_en": "Shopping paradise, Fire & Earth"},
+    "Marina Bay": {"木": 0.10, "火": 0.25, "土": 0.15, "金": 0.30, "水": 0.20, "direction": "南", "description": "滨海湾新地标，金水相生", "description_en": "Bayfront landmark, Metal & Water"},
+    "Bukit Timah": {"木": 0.40, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.15, "direction": "中", "description": "自然保护区，木气最盛", "description_en": "Nature reserve, strongest Wood"},
+    "Tiong Bahru": {"木": 0.25, "火": 0.15, "土": 0.25, "金": 0.15, "水": 0.20, "direction": "南", "description": "文艺老城区，土气温和", "description_en": "Hipster heritage, gentle Earth"},
+    "Sentosa": {"木": 0.15, "火": 0.15, "土": 0.10, "金": 0.10, "水": 0.50, "direction": "南", "description": "海岛度假，水气最盛", "description_en": "Island resort, strongest Water"},
+    "Jurong East": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "西", "description": "西部枢纽，五行均衡", "description_en": "West hub, balanced elements"},
+    "Tampines": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东", "description": "东部成熟社区，木气生发", "description_en": "East mature town, Wood energy"},
+    "Woodlands": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.25, "direction": "北", "description": "北部边境，水木清华", "description_en": "Northern border, Water & Wood"}
+  }
+}

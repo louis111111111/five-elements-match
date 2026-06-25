@@ -1,0 +1,31 @@
+{
+  "city": "你的城市名",
+  "city_en": "Your City Name",
+  "country": "国家",
+  "country_en": "Country",
+  "timezone": "Asia/Shanghai",
+  "description": "一句话描述城市特色",
+  "description_en": "One-line description in English",
+  "districts": {
+    "区名A": {
+      "木": 0.25,
+      "火": 0.15,
+      "土": 0.20,
+      "金": 0.15,
+      "水": 0.25,
+      "direction": "东",
+      "description": "简短中文描述",
+      "description_en": "Short English description"
+    },
+    "区名B": {
+      "木": 0.15,
+      "火": 0.30,
+      "土": 0.15,
+      "金": 0.20,
+      "水": 0.20,
+      "direction": "南",
+      "description": "简短中文描述",
+      "description_en": "Short English description"
+    }
+  }
+}

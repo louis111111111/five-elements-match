@@ -1,0 +1,21 @@
+{
+  "city": "深圳",
+  "city_en": "Shenzhen",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "中国硅谷，南方创新之都，火气旺盛",
+  "description_en": "China's Silicon Valley, innovation capital of the south, strong Fire energy",
+  "districts": {
+    "南山区": {"木": 0.25, "火": 0.30, "土": 0.15, "金": 0.20, "水": 0.10, "direction": "南", "description": "科技园与腾讯总部，火金相生", "description_en": "Tech park & Tencent HQ, Fire & Metal"},
+    "福田区": {"木": 0.20, "火": 0.25, "土": 0.15, "金": 0.25, "水": 0.15, "direction": "中", "description": "CBD金融中心，金火旺盛", "description_en": "CBD financial center, Metal & Fire"},
+    "罗湖区": {"木": 0.15, "火": 0.20, "土": 0.25, "金": 0.25, "水": 0.15, "direction": "南", "description": "老商业区，土金相生", "description_en": "Old commercial, Earth & Metal"},
+    "宝安区": {"木": 0.20, "火": 0.20, "土": 0.20, "金": 0.20, "水": 0.20, "direction": "西", "description": "空港新城，五行均衡", "description_en": "Airport new city, balanced elements"},
+    "龙岗区": {"木": 0.30, "火": 0.20, "土": 0.25, "金": 0.10, "水": 0.15, "direction": "东北", "description": "华为基地，木土相生", "description_en": "Huawei base, Wood & Earth"},
+    "龙华区": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "北", "description": "高铁枢纽，木水相生", "description_en": "HSR hub, Wood & Water"},
+    "光明区": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.25, "direction": "西北", "description": "科学城，水木清华", "description_en": "Science city, Water & Wood"},
+    "坪山区": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "东北", "description": "生物医药基地，木水相生", "description_en": "Bio-medicine base, Wood & Water"},
+    "盐田区": {"木": 0.15, "火": 0.10, "土": 0.15, "金": 0.15, "水": 0.45, "direction": "东", "description": "大鹏湾畔，水气最盛", "description_en": "Dapeng Bay, strongest Water energy"},
+    "大鹏新区": {"木": 0.20, "火": 0.10, "土": 0.15, "金": 0.10, "水": 0.45, "direction": "东南", "description": "山海之间，水木相生", "description_en": "Between mountain & sea, Water & Wood"}
+  }
+}

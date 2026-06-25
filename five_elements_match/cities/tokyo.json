@@ -1,0 +1,20 @@
+{
+  "city": "东京",
+  "city_en": "Tokyo",
+  "country": "日本",
+  "country_en": "Japan",
+  "timezone": "Asia/Tokyo",
+  "description": "亚洲最大都市，火土旺盛",
+  "description_en": "Asia's largest metropolis, strong Fire & Earth",
+  "districts": {
+    "千代田区": {"木": 0.15, "火": 0.15, "土": 0.25, "金": 0.25, "水": 0.20, "direction": "中", "description": "皇居与政治中心，土金相生", "description_en": "Imperial Palace & politics, Earth & Metal"},
+    "港区": {"木": 0.15, "火": 0.20, "土": 0.15, "金": 0.30, "水": 0.20, "direction": "南", "description": "东京塔与使馆区，金水相生", "description_en": "Tokyo Tower & embassies, Metal & Water"},
+    "新宿区": {"木": 0.20, "火": 0.30, "土": 0.15, "金": 0.20, "水": 0.15, "direction": "西", "description": "不夜城，火气最盛", "description_en": "City that never sleeps, strongest Fire"},
+    "涩谷区": {"木": 0.30, "火": 0.30, "土": 0.15, "金": 0.10, "水": 0.15, "direction": "西", "description": "潮流中心，木火相生", "description_en": "Trend center, Wood & Fire"},
+    "文京区": {"木": 0.30, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.25, "direction": "北", "description": "东京大学所在，水木清华", "description_en": "University of Tokyo, Water & Wood"},
+    "台东区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.15, "水": 0.20, "direction": "东北", "description": "浅草寺与传统文化，土气深厚", "description_en": "Asakusa & tradition, deep Earth"},
+    "中央区": {"木": 0.10, "火": 0.20, "土": 0.15, "金": 0.35, "水": 0.20, "direction": "中", "description": "银座商业核心，金气旺盛", "description_en": "Ginza commercial core, strong Metal"},
+    "世田谷区": {"木": 0.35, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.20, "direction": "西南", "description": "高级住宅区，木气葱郁", "description_en": "Premium residential, lush Wood"},
+    "江東区": {"木": 0.20, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.30, "direction": "东", "description": "临海副都心，水气旺盛", "description_en": "Waterfront sub-center, strong Water"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "city": "广州",
+  "city_en": "Guangzhou",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "千年商都，南方门户，水木火相生",
+  "description_en": "Millennium trading port, southern gateway, Water, Wood & Fire",
+  "districts": {
+    "天河区": {"木": 0.25, "火": 0.30, "土": 0.15, "金": 0.20, "水": 0.10, "direction": "东", "description": "CBD新中轴，火金相生", "description_en": "CBD new axis, Fire & Metal"},
+    "越秀区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.15, "水": 0.20, "direction": "中", "description": "老城核心，土气厚重", "description_en": "Old city core, deep Earth"},
+    "海珠区": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "南", "description": "珠江南岸，水木相生", "description_en": "South of Pearl River, Water & Wood"},
+    "荔湾区": {"木": 0.20, "火": 0.15, "土": 0.25, "金": 0.15, "水": 0.25, "direction": "西", "description": "西关风情，水乡底蕴", "description_en": "Xiguan heritage, canal town roots"},
+    "白云区": {"木": 0.30, "火": 0.15, "土": 0.25, "金": 0.10, "水": 0.20, "direction": "北", "description": "白云山麓，木土相生", "description_en": "Baiyun Mountain foothills, Wood & Earth"},
+    "番禺区": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "南", "description": "岭南水乡，木气葱郁", "description_en": "Lingnan water town, lush Wood"},
+    "黄埔区": {"木": 0.20, "火": 0.20, "土": 0.15, "金": 0.20, "水": 0.25, "direction": "东", "description": "广州开发区，水金相生", "description_en": "Development zone, Water & Metal"},
+    "南沙区": {"木": 0.15, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.40, "direction": "南", "description": "珠江入海口，水气最盛", "description_en": "Pearl River estuary, strongest Water"}
+  }
+}

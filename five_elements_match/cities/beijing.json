@@ -1,0 +1,26 @@
+{
+  "city": "北京",
+  "city_en": "Beijing",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "中国首都，北方政治文化中心",
+  "description_en": "Capital of China, political and cultural center of the north",
+  "districts": {
+    "东城区": {"木": 0.35, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东", "description": "皇城东侧，木气旺盛，文化底蕴深厚", "description_en": "East of Imperial City, strong Wood energy"},
+    "西城区": {"木": 0.15, "火": 0.15, "土": 0.20, "金": 0.35, "水": 0.15, "direction": "西", "description": "皇城西侧，金气旺盛，金融街所在地", "description_en": "West of Imperial City, strong Metal energy, Financial Street"},
+    "朝阳区": {"木": 0.25, "火": 0.30, "土": 0.15, "金": 0.15, "水": 0.15, "direction": "东", "description": "CBD和使馆区，木火相生，充满活力", "description_en": "CBD & embassy district, Wood & Fire, energetic"},
+    "海淀区": {"木": 0.30, "火": 0.20, "土": 0.15, "金": 0.15, "水": 0.20, "direction": "西北", "description": "高校云集，智慧之水旺盛", "description_en": "University district, Water energy strong"},
+    "丰台区": {"木": 0.15, "火": 0.15, "土": 0.40, "金": 0.15, "水": 0.15, "direction": "南", "description": "南城土气厚重，生活气息浓", "description_en": "South Beijing, strong Earth energy"},
+    "石景山区": {"木": 0.15, "火": 0.15, "土": 0.20, "金": 0.35, "水": 0.15, "direction": "西", "description": "西山之金，金气凝聚", "description_en": "Western Hills Metal energy"},
+    "通州区": {"木": 0.25, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.30, "direction": "东", "description": "城市副中心，北运河水气旺盛", "description_en": "Sub-center, Water energy from North Canal"},
+    "顺义区": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东北", "description": "空港新城，木气生发", "description_en": "Airport new city, Wood energy"},
+    "房山区": {"木": 0.20, "火": 0.20, "土": 0.30, "金": 0.15, "水": 0.15, "direction": "西南", "description": "地质丰富，土火相生", "description_en": "Rich geology, Earth & Fire"},
+    "大兴区": {"木": 0.15, "火": 0.25, "土": 0.25, "金": 0.15, "水": 0.20, "direction": "南", "description": "新机场所在地，火土相生", "description_en": "New airport, Fire & Earth"},
+    "昌平区": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "北", "description": "北依天寿山，水木相生", "description_en": "Against Tianshou Mountain, Water & Wood"},
+    "怀柔区": {"木": 0.35, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.20, "direction": "北", "description": "燕山脚下，林木茂密", "description_en": "Yanshan Mountains, lush forest"},
+    "平谷区": {"木": 0.35, "火": 0.20, "土": 0.20, "金": 0.10, "水": 0.15, "direction": "东北", "description": "京东绿谷，木气最盛", "description_en": "Green Valley, strongest Wood energy"},
+    "密云区": {"木": 0.25, "火": 0.10, "土": 0.15, "金": 0.15, "水": 0.35, "direction": "东北", "description": "密云水库，水气最盛", "description_en": "Miyun Reservoir, strongest Water energy"},
+    "延庆区": {"木": 0.25, "火": 0.15, "土": 0.25, "金": 0.20, "水": 0.15, "direction": "西北", "description": "冬奥赛场，金土相生", "description_en": "Winter Olympics venue, Metal & Earth"}
+  }
+}

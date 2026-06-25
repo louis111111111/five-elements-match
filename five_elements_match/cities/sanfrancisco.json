@@ -1,0 +1,17 @@
+{
+  "city": "旧金山",
+  "city_en": "San Francisco",
+  "country": "美国",
+  "country_en": "United States",
+  "timezone": "America/Los_Angeles",
+  "description": "硅谷北端，科技与自然的交汇",
+  "description_en": "Northern edge of Silicon Valley, where tech meets nature",
+  "districts": {
+    "SoMa / Financial District": {"木": 0.15, "火": 0.25, "土": 0.15, "金": 0.35, "水": 0.10, "direction": "东", "description": "科技与金融中心，金火旺盛", "description_en": "Tech & finance core, Metal & Fire"},
+    "Mission District": {"木": 0.30, "火": 0.25, "土": 0.20, "金": 0.10, "水": 0.15, "direction": "南", "description": "文化创意区，木火相生", "description_en": "Cultural & creative, Wood & Fire"},
+    "Hayes Valley": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.20, "水": 0.15, "direction": "中", "description": "时尚设计区，五行均衡", "description_en": "Fashion & design, balanced"},
+    "Marina / Pacific Heights": {"木": 0.20, "火": 0.10, "土": 0.20, "金": 0.20, "水": 0.30, "direction": "北", "description": "湾景豪宅，水气旺盛", "description_en": "Bay view luxury, strong Water"},
+    "Sunset / Richmond": {"木": 0.15, "火": 0.10, "土": 0.15, "金": 0.15, "水": 0.45, "direction": "西", "description": "太平洋畔，水气最盛", "description_en": "Pacific coast, strongest Water"},
+    "Noe Valley": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "南", "description": "安静家庭社区，木气温和", "description_en": "Quiet family area, gentle Wood"}
+  }
+}

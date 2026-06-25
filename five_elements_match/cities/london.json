@@ -1,0 +1,18 @@
+{
+  "city": "伦敦",
+  "city_en": "London",
+  "country": "英国",
+  "country_en": "United Kingdom",
+  "timezone": "Europe/London",
+  "description": "世界老牌金融中心，金水相生",
+  "description_en": "Historic global financial center, Metal & Water",
+  "districts": {
+    "City of London": {"木": 0.10, "火": 0.20, "土": 0.15, "金": 0.40, "水": 0.15, "direction": "中", "description": "金融城，全球金气最盛之地", "description_en": "The Square Mile, strongest Metal globally"},
+    "Westminster": {"木": 0.15, "火": 0.15, "土": 0.25, "金": 0.25, "水": 0.20, "direction": "中", "description": "政治中心，土金相生", "description_en": "Political heart, Earth & Metal"},
+    "Camden": {"木": 0.35, "火": 0.20, "土": 0.15, "金": 0.10, "水": 0.20, "direction": "北", "description": "音乐与创意，木火旺盛", "description_en": "Music & creativity, Wood & Fire"},
+    "Kensington & Chelsea": {"木": 0.20, "火": 0.10, "土": 0.25, "金": 0.25, "水": 0.20, "direction": "西", "description": "皇家贵族区，土金相生", "description_en": "Royal borough, Earth & Metal"},
+    "Canary Wharf": {"木": 0.10, "火": 0.25, "土": 0.15, "金": 0.30, "水": 0.20, "direction": "东", "description": "新金融区，火金相生", "description_en": "New financial district, Fire & Metal"},
+    "Shoreditch": {"木": 0.30, "火": 0.30, "土": 0.15, "金": 0.10, "水": 0.15, "direction": "东", "description": "科技与艺术区，木火最旺", "description_en": "Tech & arts, strongest Wood & Fire"},
+    "Greenwich": {"木": 0.25, "火": 0.10, "土": 0.20, "金": 0.15, "水": 0.30, "direction": "东南", "description": "泰晤士河畔，水木相生", "description_en": "Thames riverside, Water & Wood"}
+  }
+}

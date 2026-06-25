@@ -1,0 +1,19 @@
+{
+  "city": "悉尼",
+  "city_en": "Sydney",
+  "country": "澳大利亚",
+  "country_en": "Australia",
+  "timezone": "Australia/Sydney",
+  "description": "南半球明珠，水火交融的海港城",
+  "description_en": "Pearl of the Southern Hemisphere, harbor city of Fire & Water",
+  "districts": {
+    "Sydney CBD": {"木": 0.15, "火": 0.20, "土": 0.15, "金": 0.35, "水": 0.15, "direction": "中", "description": "金融商业核心，金气旺盛", "description_en": "Financial core, strong Metal"},
+    "Surry Hills": {"木": 0.30, "火": 0.25, "土": 0.15, "金": 0.15, "水": 0.15, "direction": "东", "description": "创意与美食区，木火相生", "description_en": "Creative & foodie, Wood & Fire"},
+    "Bondi": {"木": 0.15, "火": 0.15, "土": 0.10, "金": 0.10, "水": 0.50, "direction": "东", "description": "世界著名海滩，水气最盛", "description_en": "World-famous beach, strongest Water"},
+    "Manly": {"木": 0.20, "火": 0.15, "土": 0.10, "金": 0.10, "水": 0.45, "direction": "东北", "description": "冲浪天堂，水气充盈", "description_en": "Surf paradise, abundant Water"},
+    "North Sydney": {"木": 0.20, "火": 0.15, "土": 0.20, "金": 0.25, "水": 0.20, "direction": "北", "description": "北岸商业区，金水相生", "description_en": "North shore business, Metal & Water"},
+    "Newtown": {"木": 0.35, "火": 0.25, "土": 0.15, "金": 0.10, "水": 0.15, "direction": "西", "description": "学生与艺术家区，木火旺盛", "description_en": "Student & artist hub, Wood & Fire"},
+    "Parramatta": {"木": 0.25, "火": 0.20, "土": 0.25, "金": 0.15, "水": 0.15, "direction": "西", "description": "西悉尼中心，土气稳重", "description_en": "Western Sydney center, steady Earth"},
+    "Chatswood": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "北", "description": "华人聚集区，木气葱郁", "description_en": "Chinese community, lush Wood"}
+  }
+}

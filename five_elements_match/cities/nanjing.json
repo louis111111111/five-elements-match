@@ -1,0 +1,18 @@
+{
+  "city": "南京",
+  "city_en": "Nanjing",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "六朝古都，土金厚重，长江水润",
+  "description_en": "Six Dynasties capital, heavy Earth & Metal, Yangtze Water",
+  "districts": {
+    "玄武区": {"木": 0.25, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.25, "direction": "中", "description": "玄武湖与紫金山，水木相生", "description_en": "Xuanwu Lake & Purple Mountain, Water & Wood"},
+    "鼓楼区": {"木": 0.20, "火": 0.15, "土": 0.25, "金": 0.20, "水": 0.20, "direction": "中", "description": "南大与省政府，土金相生", "description_en": "NJU & provincial govt, Earth & Metal"},
+    "秦淮区": {"木": 0.20, "火": 0.20, "土": 0.25, "金": 0.15, "水": 0.20, "direction": "南", "description": "夫子庙与老城南，土气深厚", "description_en": "Confucius Temple & old south, deep Earth"},
+    "建邺区": {"木": 0.15, "火": 0.25, "土": 0.15, "金": 0.25, "水": 0.20, "direction": "西", "description": "河西新城，金火相生", "description_en": "Hexi New City, Metal & Fire"},
+    "江宁区": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "南", "description": "大学城与牛首山，木气旺盛", "description_en": "University town & Niushou Mountain, strong Wood"},
+    "栖霞区": {"木": 0.25, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.25, "direction": "东北", "description": "栖霞山与长江，水木相生", "description_en": "Qixia Mountain & Yangtze, Water & Wood"},
+    "浦口区": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.25, "direction": "西北", "description": "江北新区，木水相生", "description_en": "Jiangbei New Area, Wood & Water"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "city": "成都",
+  "city_en": "Chengdu",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "天府之国，土气深厚，水润万物",
+  "description_en": "Land of Abundance, deep Earth, Water nourishes all",
+  "districts": {
+    "锦江区": {"木": 0.25, "火": 0.20, "土": 0.25, "金": 0.15, "水": 0.15, "direction": "中", "description": "春熙路商圈，火土相生", "description_en": "Chunxi Road commercial, Fire & Earth"},
+    "武侯区": {"木": 0.30, "火": 0.20, "土": 0.15, "金": 0.15, "水": 0.20, "direction": "南", "description": "武侯祠与高校区，木水相生", "description_en": "Wuhou Temple & universities, Wood & Water"},
+    "青羊区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.15, "水": 0.20, "direction": "西", "description": "宽窄巷子与老成都，土气浓厚", "description_en": "Kuanzhai Alley & old Chengdu, rich Earth"},
+    "高新区": {"木": 0.20, "火": 0.30, "土": 0.15, "金": 0.25, "水": 0.10, "direction": "南", "description": "天府软件园，火金相生", "description_en": "Tianfu Software Park, Fire & Metal"},
+    "成华区": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东北", "description": "大熊猫基地，木气旺盛", "description_en": "Panda base, strong Wood"},
+    "金牛区": {"木": 0.15, "火": 0.15, "土": 0.25, "金": 0.25, "水": 0.20, "direction": "北", "description": "金牛之名自带金土", "description_en": "Golden Ox namesake, Metal & Earth"},
+    "温江区": {"木": 0.30, "火": 0.10, "土": 0.20, "金": 0.10, "水": 0.30, "direction": "西", "description": "花木之乡，水木相生", "description_en": "Flower & tree town, Water & Wood"},
+    "都江堰": {"木": 0.20, "火": 0.10, "土": 0.15, "金": 0.10, "水": 0.45, "direction": "西北", "description": "千年水利，水气最盛", "description_en": "Millennium waterworks, strongest Water"}
+  }
+}

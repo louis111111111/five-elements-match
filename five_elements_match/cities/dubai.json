@@ -1,0 +1,17 @@
+{
+  "city": "迪拜",
+  "city_en": "Dubai",
+  "country": "阿联酋",
+  "country_en": "United Arab Emirates",
+  "timezone": "Asia/Dubai",
+  "description": "沙漠奇迹之城，火土旺盛，金气冲天",
+  "description_en": "Desert miracle city, strong Fire & Earth, soaring Metal",
+  "districts": {
+    "Downtown Dubai": {"木": 0.10, "火": 0.30, "土": 0.15, "金": 0.35, "水": 0.10, "direction": "中", "description": "哈利法塔所在，火金相生", "description_en": "Burj Khalifa, Fire & Metal"},
+    "Dubai Marina": {"木": 0.10, "火": 0.20, "土": 0.15, "金": 0.25, "水": 0.30, "direction": "西", "description": "海滨高端社区，金水相生", "description_en": "Waterfront luxury, Metal & Water"},
+    "Palm Jumeirah": {"木": 0.10, "火": 0.15, "土": 0.15, "金": 0.20, "水": 0.40, "direction": "南", "description": "人工棕榈岛，水气最盛", "description_en": "Artificial palm island, strongest Water"},
+    "Deira": {"木": 0.15, "火": 0.20, "土": 0.35, "金": 0.15, "水": 0.15, "direction": "东北", "description": "老城区与黄金市场，土气深厚", "description_en": "Old Dubai & Gold Souk, deep Earth"},
+    "Business Bay": {"木": 0.10, "火": 0.25, "土": 0.15, "金": 0.35, "水": 0.15, "direction": "南", "description": "商务湾区，金火相生", "description_en": "Business canal, Metal & Fire"},
+    "Jumeirah Beach": {"木": 0.15, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.40, "direction": "西", "description": "阳光海滩，水火交融", "description_en": "Sun & beach, Fire & Water blend"}
+  }
+}

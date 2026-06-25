@@ -1,0 +1,26 @@
+{
+  "city": "上海",
+  "city_en": "Shanghai",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "中国最大城市，东方金融中心，水气旺盛",
+  "description_en": "China's largest city, financial hub of the East, strong Water energy",
+  "districts": {
+    "浦东新区": {"木": 0.20, "火": 0.25, "土": 0.15, "金": 0.30, "水": 0.10, "direction": "东", "description": "陆家嘴金融核心，金火相生", "description_en": "Lujiazui financial core, Metal & Fire"},
+    "黄浦区": {"木": 0.15, "火": 0.20, "土": 0.25, "金": 0.25, "水": 0.15, "direction": "中", "description": "上海心脏，外滩与南京路", "description_en": "Heart of Shanghai, the Bund & Nanjing Road"},
+    "徐汇区": {"木": 0.30, "火": 0.20, "土": 0.15, "金": 0.20, "水": 0.15, "direction": "西南", "description": "法租界梧桐，文化教育重镇", "description_en": "French Concession, culture & education hub"},
+    "静安区": {"木": 0.25, "火": 0.15, "土": 0.15, "金": 0.30, "水": 0.15, "direction": "中", "description": "高端商业区，金气凝聚", "description_en": "Premium commercial, Metal energy"},
+    "虹口区": {"木": 0.20, "火": 0.15, "土": 0.20, "金": 0.20, "水": 0.25, "direction": "东北", "description": "北外滩，水气渐旺", "description_en": "North Bund, rising Water energy"},
+    "杨浦区": {"木": 0.30, "火": 0.15, "土": 0.15, "金": 0.15, "水": 0.25, "direction": "东北", "description": "高校聚集，水木相生", "description_en": "University area, Water & Wood"},
+    "闵行区": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "西南", "description": "上海交通大学所在，文教木气", "description_en": "SJTU area, scholarly Wood energy"},
+    "长宁区": {"木": 0.25, "火": 0.15, "土": 0.20, "金": 0.20, "水": 0.20, "direction": "西", "description": "古北国际社区，五行均衡", "description_en": "Gubei international, balanced elements"},
+    "普陀区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.15, "水": 0.20, "direction": "西北", "description": "真如古镇，土气稳重", "description_en": "Zhenru old town, steady Earth"},
+    "宝山区": {"木": 0.15, "火": 0.15, "土": 0.20, "金": 0.35, "水": 0.15, "direction": "北", "description": "宝钢旧址，金气深厚", "description_en": "Baosteel site, deep Metal energy"},
+    "松江区": {"木": 0.35, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "西南", "description": "佘山脚下，木气葱郁", "description_en": "Sheshan, lush Wood energy"},
+    "青浦区": {"木": 0.25, "火": 0.10, "土": 0.20, "金": 0.10, "水": 0.35, "direction": "西", "description": "淀山湖畔，水气最盛", "description_en": "Dianshan Lake, strongest Water energy"},
+    "奉贤区": {"木": 0.20, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.25, "direction": "南", "description": "滨海新城，水火交融", "description_en": "Coastal new city, Fire & Water blend"},
+    "嘉定区": {"木": 0.30, "火": 0.15, "土": 0.25, "金": 0.15, "水": 0.15, "direction": "西北", "description": "汽车城与古镇，木土相生", "description_en": "Auto city & old town, Wood & Earth"},
+    "崇明区": {"木": 0.30, "火": 0.10, "土": 0.20, "金": 0.10, "水": 0.30, "direction": "东北", "description": "生态岛，水木最旺", "description_en": "Eco-island, Water & Wood strongest"}
+  }
+}

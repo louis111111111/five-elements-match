@@ -1,0 +1,18 @@
+{
+  "city": "杭州",
+  "city_en": "Hangzhou",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "人间天堂，西湖水润，互联网火旺",
+  "description_en": "Paradise on Earth, West Lake Water, internet Fire",
+  "districts": {
+    "西湖区": {"木": 0.30, "火": 0.15, "土": 0.15, "金": 0.10, "水": 0.30, "direction": "西", "description": "西湖与浙大，水木清华", "description_en": "West Lake & ZJU, Water & Wood"},
+    "滨江区": {"木": 0.20, "火": 0.30, "土": 0.15, "金": 0.20, "水": 0.15, "direction": "南", "description": "阿里巴巴总部，火金相生", "description_en": "Alibaba HQ, Fire & Metal"},
+    "上城区": {"木": 0.20, "火": 0.20, "土": 0.25, "金": 0.20, "水": 0.15, "direction": "中", "description": "老城核心，土金相生", "description_en": "Old city core, Earth & Metal"},
+    "拱墅区": {"木": 0.25, "火": 0.15, "土": 0.20, "金": 0.15, "水": 0.25, "direction": "北", "description": "运河文化带，水木相生", "description_en": "Grand Canal belt, Water & Wood"},
+    "余杭区": {"木": 0.30, "火": 0.25, "土": 0.20, "金": 0.15, "水": 0.10, "direction": "西", "description": "未来科技城，木火相生", "description_en": "Future Sci-Tech City, Wood & Fire"},
+    "萧山区": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "南", "description": "空港与湘湖，五行均衡", "description_en": "Airport & Xiang Lake, balanced"},
+    "临安区": {"木": 0.35, "火": 0.10, "土": 0.20, "金": 0.10, "水": 0.25, "direction": "西", "description": "天目山麓，木水相生", "description_en": "Tianmu Mountain, Wood & Water"}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "city": "香港",
+  "city_en": "Hong Kong",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Hong_Kong",
+  "description": "东方之珠，山海之间的金水之城",
+  "description_en": "Pearl of the Orient, city of Metal & Water between mountain and sea",
+  "districts": {
+    "Central & Admiralty": {"木": 0.10, "火": 0.20, "土": 0.15, "金": 0.40, "水": 0.15, "direction": "中", "description": "全球金融中心，金气最盛", "description_en": "Global financial hub, strongest Metal"},
+    "Causeway Bay": {"木": 0.15, "火": 0.30, "土": 0.15, "金": 0.25, "水": 0.15, "direction": "东", "description": "购物天堂，火金相生", "description_en": "Shopping paradise, Fire & Metal"},
+    "Tsim Sha Tsui": {"木": 0.15, "火": 0.25, "土": 0.15, "金": 0.25, "水": 0.20, "direction": "南", "description": "维港海景，金水相生", "description_en": "Victoria Harbour view, Metal & Water"},
+    "Mong Kok": {"木": 0.20, "火": 0.35, "土": 0.20, "金": 0.15, "水": 0.10, "direction": "北", "description": "不夜闹市，火气最旺", "description_en": "Sleepless market, strongest Fire"},
+    "Stanley": {"木": 0.20, "火": 0.10, "土": 0.15, "金": 0.10, "水": 0.45, "direction": "南", "description": "赤柱海滨，水气最盛", "description_en": "Stanley seaside, strongest Water"},
+    "Sha Tin": {"木": 0.30, "火": 0.15, "土": 0.20, "金": 0.10, "水": 0.25, "direction": "北", "description": "中文大学与沙田河，水木相生", "description_en": "CUHK & Shing Mun River, Water & Wood"},
+    "Sai Kung": {"木": 0.30, "火": 0.10, "土": 0.15, "金": 0.10, "水": 0.35, "direction": "东北", "description": "西贡郊野，水木清华", "description_en": "Sai Kung country park, Water & Wood"}
+  }
+}

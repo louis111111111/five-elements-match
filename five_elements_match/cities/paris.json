@@ -1,0 +1,18 @@
+{
+  "city": "巴黎",
+  "city_en": "Paris",
+  "country": "法国",
+  "country_en": "France",
+  "timezone": "Europe/Paris",
+  "description": "光之城，金气闪耀，文化艺术木火相生",
+  "description_en": "City of Light, shining Metal, culture & art Wood & Fire",
+  "districts": {
+    "1er - Louvre": {"木": 0.15, "火": 0.15, "土": 0.25, "金": 0.25, "水": 0.20, "direction": "中", "description": "卢浮宫与皇家花园，土金相生", "description_en": "Louvre & Royal Gardens, Earth & Metal"},
+    "4e - Le Marais": {"木": 0.30, "火": 0.25, "土": 0.20, "金": 0.15, "水": 0.10, "direction": "中", "description": "时尚与艺术区，木火相生", "description_en": "Fashion & art district, Wood & Fire"},
+    "5e - Latin Quarter": {"木": 0.30, "火": 0.20, "土": 0.15, "金": 0.10, "水": 0.25, "direction": "南", "description": "索邦大学与书店，水木清华", "description_en": "Sorbonne & bookshops, Water & Wood"},
+    "7e - Eiffel Tower": {"木": 0.15, "火": 0.15, "土": 0.20, "金": 0.30, "水": 0.20, "direction": "西", "description": "铁塔与政要区，金气旺盛", "description_en": "Eiffel Tower & government, strong Metal"},
+    "8e - Champs-Élysées": {"木": 0.15, "火": 0.25, "土": 0.15, "金": 0.35, "水": 0.10, "direction": "西", "description": "香榭丽舍与奢侈品，金火相生", "description_en": "Champs-Élysées & luxury, Metal & Fire"},
+    "18e - Montmartre": {"木": 0.30, "火": 0.30, "土": 0.15, "金": 0.10, "水": 0.15, "direction": "北", "description": "圣心堂与艺术家，木火最旺", "description_en": "Sacré-Cœur & artists, strongest Wood & Fire"},
+    "16e - Passy": {"木": 0.25, "火": 0.10, "土": 0.25, "金": 0.20, "水": 0.20, "direction": "西", "description": "布洛涅森林畔，木土相生", "description_en": "Near Bois de Boulogne, Wood & Earth"}
+  }
+}

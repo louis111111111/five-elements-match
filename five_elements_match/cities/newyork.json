@@ -1,0 +1,16 @@
+{
+  "city": "纽约",
+  "city_en": "New York City",
+  "country": "美国",
+  "country_en": "United States",
+  "timezone": "America/New_York",
+  "description": "世界金融文化之都，五行交融",
+  "description_en": "Global financial & cultural capital, all elements interwoven",
+  "districts": {
+    "Manhattan": {"木": 0.20, "火": 0.25, "土": 0.20, "金": 0.25, "水": 0.10, "direction": "中", "description": "世界金融心脏，金火相生", "description_en": "World's financial heart, Metal & Fire"},
+    "Brooklyn": {"木": 0.30, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.15, "direction": "东南", "description": "创意与艺术中心，木火旺盛", "description_en": "Creative & arts hub, strong Wood & Fire"},
+    "Queens": {"木": 0.25, "火": 0.15, "土": 0.25, "金": 0.15, "水": 0.20, "direction": "东", "description": "全球最多元社区，土气包容", "description_en": "Most diverse, Earth's inclusiveness"},
+    "Bronx": {"木": 0.30, "火": 0.15, "土": 0.25, "金": 0.10, "水": 0.20, "direction": "北", "description": "文化发源地，木土相生", "description_en": "Cultural birthplace, Wood & Earth"},
+    "Staten Island": {"木": 0.30, "火": 0.10, "土": 0.20, "金": 0.10, "水": 0.30, "direction": "南", "description": "纽约绿肺，水木清华", "description_en": "NYC green lung, Water & Wood"}
+  }
+}

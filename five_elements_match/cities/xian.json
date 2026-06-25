@@ -1,0 +1,17 @@
+{
+  "city": "西安",
+  "city_en": "Xi'an",
+  "country": "中国",
+  "country_en": "China",
+  "timezone": "Asia/Shanghai",
+  "description": "十三朝古都，土气最盛，帝王之气",
+  "description_en": "13 dynasties capital, strongest Earth, imperial energy",
+  "districts": {
+    "雁塔区": {"木": 0.25, "火": 0.20, "土": 0.20, "金": 0.15, "水": 0.20, "direction": "南", "description": "大雁塔与高校区，木水相生", "description_en": "Big Wild Goose Pagoda & universities, Wood & Water"},
+    "碑林区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.15, "水": 0.20, "direction": "中", "description": "古城核心，土气厚重", "description_en": "Old city core, deep Earth"},
+    "未央区": {"木": 0.20, "火": 0.15, "土": 0.30, "金": 0.20, "水": 0.15, "direction": "北", "description": "汉长安城遗址，土金相生", "description_en": "Han Chang'an ruins, Earth & Metal"},
+    "长安区": {"木": 0.30, "火": 0.15, "土": 0.25, "金": 0.10, "水": 0.20, "direction": "南", "description": "终南山下，木土相生", "description_en": "Zhongnan Mountain foothills, Wood & Earth"},
+    "临潼区": {"木": 0.25, "火": 0.15, "土": 0.30, "金": 0.10, "水": 0.20, "direction": "东北", "description": "兵马俑与骊山，土气最盛", "description_en": "Terracotta Warriors & Li Mountain, strongest Earth"},
+    "高新区": {"木": 0.15, "火": 0.30, "土": 0.15, "金": 0.25, "水": 0.15, "direction": "西南", "description": "西安硅谷，火金相生", "description_en": "Xi'an Silicon Valley, Fire & Metal"}
+  }
+}
